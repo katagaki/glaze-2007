@@ -11,18 +11,18 @@ body.pt-portal :is(.slop-ticker-track, .slop-rb-list, .slop-scroll-fade) { mask-
 body.pt-portal .pt-rail { filter: none !important; }
 body.pt-portal .pt-rail button { border: 2px outset #fff !important; }
 
-/* Symbols instead of outline SVG icons and emoji */
-body.pt-portal .rt-sym {
-  -webkit-mask: none !important; mask: none !important; background: none !important;
-  width: auto !important; height: auto !important; min-width: 0 !important;
-  display: inline-block !important; vertical-align: baseline !important;
-  color: var(--rt-color, currentColor) !important; -webkit-text-fill-color: var(--rt-color, currentColor) !important;
-  font: normal 1em/1 "MS PGothic", "Osaka", "Hiragino Kaku Gothic ProN", sans-serif !important;
-  font-size: var(--rt-size, 1em) !important; font-style: normal !important;
+/* Glossy old-style icons instead of outline SVG icons and emoji */
+body.pt-portal:is(#x, body) .rt-old {
+  -webkit-mask: none !important; mask: none !important;
+  background: var(--rt-img) center / contain no-repeat !important;
+  min-width: 14px !important; min-height: 14px !important; flex: none !important;
+  display: inline-block !important; vertical-align: middle !important;
+  color: transparent !important; filter: none !important; transform: none !important; animation: none !important;
 }
-body.pt-portal .rt-sym > * { display: none !important; }
-body.pt-portal .rt-sym::before { content: attr(data-sym); display: inline !important; position: static !important; background: none !important; -webkit-mask: none !important; mask: none !important; width: auto !important; height: auto !important; }
-body.pt-portal .rt-sym::after { display: none !important; }
+body.pt-portal .rt-old > :not(.slop-emo-t), body.pt-portal .rt-old::before, body.pt-portal .rt-old::after { display: none !important; }
+body.pt-portal .rt-btnimg { width: 16px; height: 16px; }
+body.pt-portal .rt-imgbtn { display: inline-flex !important; align-items: center; gap: 2px; }
+body.pt-portal:is(#x, body) .slop-ic.rt-old:not(.slop-emo):has(+ .slop-emo) { display: none !important; }
 body.pt-portal :is(.slop-tile, .slop-tile.big, .slop-tile.small) { background: none !important; border: 0 !important; width: auto !important; height: auto !important; min-width: 0 !important; padding: 0 2px !important; }
 
 /* Text labels instead of SVG icon buttons */
@@ -55,9 +55,10 @@ body.pt-portal:is(#x, body) .slop-seg button.on { color: #000 !important; font-w
 /* Plain native form controls */
 body.pt-portal .rt-hidden { display: none !important; }
 body.pt-portal .rt-range { font: 12px sans-serif; }
-body.pt-portal :is(input[type="text"], input[type="search"], input[type="email"], input[type="password"], input[type="number"], input:not([type]), textarea, select) { border: 2px inset #ddd !important; background-color: #fff !important; color: #000 !important; outline-offset: 0 !important; }
+body.pt-portal:is(#x, body) :is(input[type="text"], input[type="search"], input[type="email"], input[type="password"], input[type="number"], input:not([type]), textarea, select) { border: 1px solid #7f9db9 !important; background-color: #fff !important; color: #000 !important; outline-offset: 0 !important; }
+body.pt-portal:is(#x, body) :is(input[type="text"], input[type="search"], input[type="email"], input[type="password"], input[type="number"], input:not([type])):focus, body.pt-portal:is(#x, body) textarea:focus { outline: none !important; border-color: #316ac5 !important; background-color: #fffff0 !important; }
 body.pt-portal :is(input[type="checkbox"], input[type="radio"]) { accent-color: auto !important; appearance: auto !important; }
-body.pt-portal #composer { border: 2px inset #ddd !important; }
+body.pt-portal #composer { border: 1px solid #7f9db9 !important; }
 body.pt-portal #composer #input { border: 0 !important; }
 
 /* Old-style animation: things blink, nothing glides */
@@ -80,6 +81,5 @@ body.pt-portal #composer #input { border: 0 !important; }
 body.pt-portal :is(.pt-mega-slides button, .pt-pop-cta, [style*="pulse"]) { animation-timing-function: steps(1) !important; }
 body.pt-portal .px-banner::after { display: none !important; }
 body.pt-portal .rt-marquee { display: block; white-space: nowrap; line-height: inherit; }
-body.pt-portal .slop-ticker-label .rt-sym { display: none !important; }
 body.pt-portal .slop-ticker-label { white-space: nowrap; display: flex !important; align-items: center; background: #e60012 !important; letter-spacing: 0 !important; }
 body.pt-portal:is(#x, body) select.rt-range { width: auto !important; min-width: 0 !important; height: auto !important; padding: 1px 2px !important; font: 12px "MS PGothic", "Hiragino Kaku Gothic ProN", sans-serif !important; appearance: auto !important; background-image: none !important; }

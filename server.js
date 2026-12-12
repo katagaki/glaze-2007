@@ -4,6 +4,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { respond, makeTitle, chunkReply, reason, memoryIntent, RULE_COUNT } from "./bot.js";
+import { oldIcon } from "./oldicons.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 3000;
@@ -353,6 +354,13 @@ async function serveStatic(res, pathname) {
     } catch {
       return sendJson(res, 404, { error: "Not found." });
     }
+  }
+  const old = pathname.match(/^\/oldicons\/([a-z0-9-]{1,64})\.svg$/);
+  if (old) {
+    const svg = await oldIcon(old[1], here);
+    if (!svg) return sendJson(res, 404, { error: "Not found." });
+    res.writeHead(200, { "Content-Type": "image/svg+xml", "Cache-Control": "no-cache" });
+    return res.end(svg);
   }
   const entry = STATIC_FILES[pathname];
   if (!entry) return sendJson(res, 404, { error: "Not found." });

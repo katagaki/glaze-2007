@@ -1,51 +1,20 @@
 (() => {
   if (!document.body.classList.contains("pt-portal")) return;
-  const T = "︎";
-  const GROUPS = {
-    "★": "star sparkle sparkles wand-sparkles crown trophy ribbon party-popper rocket gem badge-plus flame zap",
-    "☆": "smile smile-plus laugh drama ghost skull bomb",
-    "♪": "music disc-3 radio headphones mic volume-2",
-    "☎": "phone headset smartphone",
-    "✉": "mail message-circle message-circle-question message-square message-square-off message-square-quote message-square-text messages-square",
-    "☀": "sun",
-    "☁": "cloud cloud-sun rainbow tornado",
-    "☂": "umbrella cloud-rain droplets",
-    "♥": "heart heart-handshake calendar-heart hand handshake hand-platter",
-    "✓": "check badge-check shield-check",
-    "▲": "arrow-up trending-up chart-line chart-bar chart-column chart-candlestick chart-no-axes-combined activity gauge",
-    "＋": "plus user-plus",
-    "¥": "banknote coins wallet credit-card bitcoin receipt ticket",
-    "■": "file-text folder-open book book-image book-open notebook-pen scroll scroll-text newspaper save list-tree rows-3 layout-grid type signature",
-    "◎": "target circle compass globe map map-pin languages",
-    "▼": "download",
-    "△": "upload triangle-alert",
-    "●": "pin bookmark flag record",
-    "◇": "settings settings-2 command keyboard mouse-pointer-2 plug cpu hard-drive monitor code-xml git-branch flask-conical brain brain-circuit bot calculator",
-    "♂": "user user-round users",
-    "□": "house building-2 sofa shopping-bag shopping-cart gift truck",
-    "◆": "",
-  };
-  const KANJI = { search: "検", clock: "時", "clock-3": "時", timer: "時", "alarm-clock": "時", calendar: "暦", lock: "鍵", "log-in": "入", "share-2": "共", "trash-2": "削", "refresh-cw": "更", repeat: "再", "rotate-ccw": "戻", pause: "停", play: "▶", info: "ｉ", "circle-help": "？", bell: "知", "bell-ring": "知", megaphone: "告", "qr-code": "QR", train: "電", "train-front": "電", plane: "空", camera: "写", tv: "映", "gamepad-2": "遊", dices: "遊", swords: "戦", gavel: "競", briefcase: "職", utensils: "食", coffee: "茶", donut: "◎", citrus: "果", shirt: "服", thermometer: "温", paperclip: "添", "pen-line": "書", "pencil-line": "書", "pen-tool": "書", paintbrush: "彩", "paintbrush-vertical": "彩", palette: "彩", "spray-can": "彩", contrast: "◐", accessibility: "♿", "thumbs-up": "良", "thumbs-down": "悪", "volume-2": "♪", shield: "守", eye: "見", hash: "＃", lightbulb: "☆", sprout: "芽", flower: "花", bird: "鳥", cat: "猫", dog: "犬", rabbit: "兎", panda: "熊", turtle: "亀", squirrel: "栗", worm: "虫", shell: "貝", footprints: "足", compass: "◎" };
-  const SYM = {};
-  for (const [sym, names] of Object.entries(GROUPS)) for (const n of names.split(" ").filter(Boolean)) SYM[n] = sym;
-  Object.assign(SYM, KANJI);
-  const symFor = (name) => SYM[name] ?? "◆";
-  const symText = (s) => (s.length === 1 && s.charCodeAt(0) > 0x2000 && s.charCodeAt(0) < 0x2800 ? s + T : s);
-
-  const iconName = (el) => (el.getAttribute("style") || "").match(/icons\/([\w-]+)\.svg/)?.[1];
+  const oldUrl = (name) => `url("/oldicons/${name}.svg")`;
+  const iconName = (el) => (el.getAttribute("style") || "").match(/--ic:\s*url\(\s*["']?\/icons\/([\w-]+)\.svg/)?.[1];
   function convertIcon(el) {
     const name = iconName(el);
-    if (!name) return;
-    if (el.dataset.rtName === name) return;
-    el.classList.remove("rt-sym");
-    const cs = getComputedStyle(el);
-    const color = cs.backgroundColor;
-    const h = parseFloat(cs.height) || 14;
+    if (!name || el.dataset.rtName === name) return;
     el.dataset.rtName = name;
-    el.dataset.sym = symText(symFor(name));
-    el.classList.add("rt-sym");
-    if (color && color !== "rgba(0, 0, 0, 0)") el.style.setProperty("--rt-color", color);
-    if (h > 20) el.style.setProperty("--rt-size", `${Math.round(h * 0.8)}px`);
+    el.classList.add("rt-old");
+    el.style.setProperty("--rt-img", oldUrl(name));
+  }
+  function oldImg(name) {
+    const s = document.createElement("span");
+    s.className = "rt-old rt-btnimg";
+    s.setAttribute("aria-hidden", "true");
+    s.style.setProperty("--rt-img", oldUrl(name));
+    return s;
   }
 
   const SVG_TEXT = { "open-sidebar": "≡", "close-sidebar": "×", "scroll-down": "▼", "new-chat": "＋", "new-chat-top": "＋" };
@@ -57,11 +26,26 @@
     if (!label || btn.textContent.trim()) return;
     btn.dataset.rtText = label;
     btn.classList.add("rt-textbtn");
+    const icon = SVG_ICON[btn.id] ?? (btn.matches(".conv-menu") ? "chevron-down" : btn.matches(".thinking-toggle") ? "chevron-right" : SVG_ICON[label]);
+    if (icon) {
+      btn.classList.add("rt-imgbtn");
+      if (!btn.title) btn.title = label;
+      btn.append(oldImg(icon));
+      if (!ICON_ONLY.has(icon)) {
+        const span = document.createElement("span");
+        span.className = "rt-btxt";
+        span.textContent = label;
+        btn.append(span);
+      }
+      return;
+    }
     const span = document.createElement("span");
     span.className = "rt-btxt";
     span.textContent = label;
     btn.append(span);
   }
+  const SVG_ICON = { "open-sidebar": "panel-left", "close-sidebar": "panel-left", "new-chat": "square-pen", "new-chat-top": "square-pen", "scroll-down": "arrow-down", "コピー": "copy", "Copy": "copy", "メッセージを編集": "pencil-line", "Edit message": "pencil-line", "再生成": "refresh-cw", "Regenerate": "refresh-cw" };
+  const ICON_ONLY = new Set(["panel-left", "chevron-down", "chevron-right", "arrow-down", "square-pen"]);
 
   const RANGE_DONE = new WeakSet();
   function convertRange(input) {
@@ -108,6 +92,24 @@
     for (const input of pick('input[type="range"]')) convertRange(input);
     for (const track of pick(".slop-ticker-track")) convertTicker(track);
   }
+
+  function oldifyStylesheets() {
+    const out = [];
+    const walk = (rules) => {
+      for (const r of rules) {
+        if (r.cssRules) walk(r.cssRules);
+        if (!r.style || !r.selectorText) continue;
+        const m = (r.style.getPropertyValue("-webkit-mask-image") || r.style.getPropertyValue("mask-image") || r.style.getPropertyValue("-webkit-mask") || r.style.getPropertyValue("mask") || "").match(/\/icons\/([\w-]+)\.svg/);
+        if (m) out.push(`${r.selectorText} { -webkit-mask: none !important; mask: none !important; background: ${oldUrl(m[1])} center / contain no-repeat !important; }`);
+      }
+    };
+    for (const sheet of document.styleSheets) { try { walk(sheet.cssRules); } catch {} }
+    const style = document.createElement("style");
+    style.id = "rt-old-masks";
+    style.textContent = out.join("\n");
+    document.head.append(style);
+  }
+  oldifyStylesheets();
 
   let queue = new Set();
   let scheduled = false;
