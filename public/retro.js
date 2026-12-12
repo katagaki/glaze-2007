@@ -111,6 +111,20 @@
   }
   oldifyStylesheets();
 
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".pp-player [data-play]");
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const frame = document.createElement("iframe");
+    frame.className = "rt-yt";
+    frame.src = "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0";
+    frame.title = "Never Gonna Give You Up";
+    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    frame.allowFullscreen = true;
+    btn.closest(".pp-player").replaceChildren(frame);
+  }, true);
+
   let queue = new Set();
   let scheduled = false;
   const flush = () => { scheduled = false; const nodes = queue; queue = new Set(); for (const n of nodes) if (n.isConnected) scan(n); };

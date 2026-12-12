@@ -83,3 +83,4 @@ body.pt-portal .px-banner::after { display: none !important; }
 body.pt-portal .rt-marquee { display: block; white-space: nowrap; line-height: inherit; }
 body.pt-portal .slop-ticker-label { white-space: nowrap; display: flex !important; align-items: center; background: #e60012 !important; letter-spacing: 0 !important; }
 body.pt-portal:is(#x, body) select.rt-range { width: auto !important; min-width: 0 !important; height: auto !important; padding: 1px 2px !important; font: 12px "MS PGothic", "Hiragino Kaku Gothic ProN", sans-serif !important; appearance: auto !important; background-image: none !important; }
+body.pt-portal .pp-player .rt-yt { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 2; }
