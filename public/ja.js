@@ -922,5 +922,16 @@
     const original = window[fn].bind(window);
     window[fn] = (message, ...rest) => original(typeof message === "string" ? translate(message) ?? message : message, ...rest);
   }
+  const HOME_TITLE = "Glaze! - 毎日がもっと楽しくなる総合ポータル";
+  const fixTitle = () => {
+    const raw = document.title;
+    const m = raw.match(/^(.*?) (?:·|-) Glaze!?$/);
+    const next = m ? `${m[1]} - Glaze!` : raw === "Glaze" ? HOME_TITLE : translate(raw) ?? raw;
+    if (next !== raw) document.title = next;
+  };
+  if (!document.querySelector("title")) document.head.append(document.createElement("title"));
+  new MutationObserver(fixTitle).observe(document.querySelector("title"), { childList: true, characterData: true, subtree: true });
+  fixTitle();
+
   window.translateJa = translate;
 })();
