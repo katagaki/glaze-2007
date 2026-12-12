@@ -185,10 +185,37 @@
   ].map(([name, age, area, job, hobby], id) => ({ id, name, age, area, job, hobby, comment: ["一緒にドーナツを食べに行ける方を探しています。", "休日は温泉でのんびりしたいです。", "if文の話で盛り上がれる方、ぜひ。", "お互いを尊重できる関係が理想です。", "まずは気軽にメッセージから始めましょう。", "笑顔の多い毎日を一緒に過ごしたいです。"][id % 6] }));
 
   const MANGA = [
-    { id: 0, title: "ifくん", author: "条件分岐子", genre: "ギャグ", icon: "git-branch", eps: [["ifくん、朝起きる", "もし朝なら…", "起きる！", "でも今日は日曜", "else 寝る"], ["ifくん、AIになる", "ぼくもAI？", "そうだよ", "何でも答えられる？", "条件次第だよ"]] },
-    { id: 1, title: "ドーナツの穴", author: "グレーズ太郎", genre: "日常", icon: "donut", eps: [["穴の気持ち", "ぼくは穴", "誰も食べてくれない", "でも大事な存在", "ドーナツに乾杯"], ["穴、旅に出る", "外の世界へ", "広すぎる…", "結局ここが一番", "おかえり"]] },
-    { id: 2, title: "ポイント戦士", author: "50倍男", genre: "バトル", icon: "swords", eps: [["覚醒", "ポイント…", "最大50倍！", "残高は…", "0pt"], ["最終決戦", "これで最後だ", "クーポン発動！", "対象は0円の商品", "完"]] },
-  ];
+    { id: 0, title: "ifくん", author: "条件分岐子", genre: "ギャグ", char: "if", icon: "git-branch", fans: 48210, desc: "もし〜なら、を全力で生きる男の子・ifくんの毎日。条件が合わないとだいたい寝る。", eps: [
+      ["ifくん、朝起きる", "0123", "もし朝なら…", "起きる！", "でも今日は日曜", "else 寝る"],
+      ["ifくん、AIになる", "0102", "ぼくもAI？", "そうだよ", "何でも答えられる？", "条件次第だよ"],
+      ["ifくん、恋をする", "0212", "if（好き）", "告白する！", "else if（怖い）", "一生悩む"],
+    ] },
+    { id: 1, title: "ドーナツの穴", author: "グレーズ太郎", genre: "日常", char: "donut", icon: "donut", fans: 35120, desc: "誰にも食べてもらえない「穴」の、ちょっと切なくて甘い日常4コマ。", eps: [
+      ["穴の気持ち", "0021", "ぼくは穴", "誰も食べてくれない", "でも大事な存在", "ドーナツに乾杯"],
+      ["穴、旅に出る", "0121", "外の世界へ", "広すぎる…", "結局ここが一番", "おかえり"],
+      ["穴、測られる", "0021", "穴の大きさ統一へ", "ぼくのサイズは…", "規格外！", "個性です"],
+    ] },
+    { id: 2, title: "ポイント戦士", author: "50倍男", genre: "バトル", char: "warrior", icon: "swords", fans: 29870, desc: "ポイント最大50倍の力で戦う戦士。ただし残高はいつも0pt。", eps: [
+      ["覚醒", "0012", "ポイント…", "最大50倍！", "残高は…", "0pt"],
+      ["最終決戦", "0112", "これで最後だ", "クーポン発動！", "対象は0円の商品", "完"],
+      ["二重取り", "0112", "必殺…", "ポイント二重取り！", "0×2は", "0pt"],
+    ] },
+    { id: 3, title: "ねこ社長", author: "肉球ホールディングス", genre: "ビジネス", char: "cat", icon: "cat", fans: 41530, desc: "ドーナツメーカーを率いる猫の社長。会議はだいたい「にゃーん」で終わる。", eps: [
+      ["会議", "0023", "本日の議題は", "シナジーです", "具体的には？", "にゃーん"],
+      ["決算", "0021", "今期の売上", "前年比", "0%増！", "横ばいが一番"],
+      ["働き方改革", "0103", "全員リモートに", "やったー！", "社長は？", "こたつから出ない"],
+    ] },
+    { id: 4, title: "AIちゃん", author: "プロンプト姫", genre: "SF", char: "robot", icon: "bot", fans: 22640, desc: "if文でできたAIちゃんが、毎日ちょっとずつ賢くなる（気がする）4コマ。", eps: [
+      ["はじめまして", "1102", "こんにちは！", "何でも聞いてね", "1+1は？", "お願いしますを付けてね"],
+      ["学習", "0011", "今日も学習", "if文を1行追加", "賢くなった！", "1万行目"],
+      ["ハルシネーション", "0121", "東京の名物は？", "ドーナツです！", "本当に？", "今日から名物です"],
+    ] },
+    { id: 5, title: "定時ちゃん", author: "残業ゼロ子", genre: "お仕事", char: "clock", icon: "alarm-clock", fans: 38990, desc: "定時に命をかける目覚まし時計・定時ちゃん。17:59からが本番。", eps: [
+      ["17:59", "0021", "あと1分…", "定時まで…", "会議入りました", "ジリリリ！"],
+      ["有給", "0113", "明日は有給", "最高！", "目覚ましは…", "鳴らない日"],
+      ["年末", "0121", "仕事納め", "おつかれさま！", "大掃除は？", "来年の私へ"],
+    ] },
+  ].map((m) => ({ ...m, eps: m.eps.map(([title, moods, ...lines]) => ({ title, moods: [...moods].map(Number), lines })) }));
 
   const BOARDS = [
     ["chat", "雑談", "なんでも気軽に話そう"], ["ai", "AI・テクノロジー", "AIやガジェットの話題"], ["food", "グルメ", "おいしいお店・レシピ"], ["money", "ポイント・節約", "お得情報を共有"],
@@ -976,25 +1003,80 @@
   });
 
   /* Manga */
+  const MANGA_GENRES = ["すべて", ...new Set(MANGA.map((m) => m.genre))];
+  const cover = (m, cls = "") => window.ptArt ? `<div class="pp-cover ${cls}">${window.ptArt.cover(m)}</div>` : thumb(`manga${m.id}`, m.icon, m.title, cls);
+  const komaArt = (m, e, i) => window.ptArt ? window.ptArt.koma(m.char, m.eps[e].moods[i], `${m.id}-${e}-${i}`) : ic(m.icon);
+  const mangaRead = () => store.get("ptMangaRead", []);
+  const mangaLikes = () => store.get("ptMangaLikes", {});
+  const mangaFavs = () => store.get("ptMangaFavs", []);
+  const latestEp = (m) => m.eps.length - 1;
+  const mangaCard = (m, rank) => `<a href="#" class="pp-mcard" data-go="manga/${m.id}">${cover(m)}${rank ? `<i class="pp-mrank r${rank}">${rank}</i>` : ""}<b>${esc(m.title)}</b><small>${esc(m.author)}</small><em>第${m.eps.length}話 更新${mangaRead().includes(`${m.id}/${latestEp(m)}`) ? "" : ' <span class="pp-tag">NEW</span>'}</em></a>`;
   R.manga = ([id, ep]) => {
-    const m = MANGA[Number(id)];
-    if (m && ep !== undefined && m.eps[Number(ep)]) {
-      const [title, ...lines] = m.eps[Number(ep)];
-      const e = Number(ep);
+    if (id === "g") {
+      const genre = ep ?? "すべて";
+      const list = MANGA.filter((m) => genre === "すべて" || m.genre === genre);
       return {
-        title: `${m.title} 第${e + 1}話「${title}」`, crumbs: [["マンガ", "manga"], [m.title, `manga/${m.id}`]], menu: "manga",
-        main: `<div class="pp-koma">${lines.map((l, i) => `<div class="pp-panel p${i}">${ic(i === 3 ? "sparkles" : m.icon)}<span class="pp-bubble">${esc(l)}</span></div>`).join("")}</div>
-          <div class="pp-actions">${e > 0 ? `<button type="button" class="pp-btn" data-go="manga/${m.id}/${e - 1}">◀ 前の話</button>` : ""}<button type="button" class="pp-btn" data-go="manga/${m.id}">作品トップ</button>${e < m.eps.length - 1 ? `<button type="button" class="pp-btn red" data-go="manga/${m.id}/${e + 1}">次の話 ▶</button>` : ""}</div>`,
+        title: genre === "すべて" ? "作品一覧" : `${genre}の作品`, crumbs: [["マンガ", "manga"]], menu: "manga",
+        main: `<nav class="pp-tabs">${MANGA_GENRES.map((g) => `<a href="#" data-go="manga/g/${g}" class="${g === genre ? "on" : ""}">${g}</a>`).join("")}</nav><div class="pp-mgrid">${list.map((m) => mangaCard(m)).join("")}</div>`,
       };
     }
-    if (m) return {
-      title: m.title, crumbs: [["マンガ", "manga"]], menu: "manga", sub: `${m.author} · ${m.genre}`,
-      main: `<div class="pp-product">${thumb(`manga${m.id}`, m.icon, m.title, "square")}<div>${table([["作者", m.author], ["ジャンル", m.genre], ["話数", `${m.eps.length}話（毎日更新予定）`], ["料金", "全話無料"]])}<div class="pp-actions"><button type="button" class="pp-btn red" data-go="manga/${m.id}/0">第1話を読む</button></div></div></div>
-        ${box("話一覧", `<ul class="pp-links">${m.eps.map((x, i) => `<li><a href="#" data-go="manga/${m.id}/${i}">第${i + 1}話「${x[0]}」</a><small>無料</small></li>`).join("")}</ul>`)}`,
-    };
+    const m = MANGA[Number(id)];
+    if (m && ep !== undefined && m.eps[Number(ep)]) {
+      const e = Number(ep);
+      const x = m.eps[e];
+      const key = `${m.id}/${e}`;
+      if (!mangaRead().includes(key)) store.set("ptMangaRead", [...mangaRead(), key]);
+      const base = 120 + Math.floor(rng(`ml${key}`)() * 900);
+      const likeBtn = (on) => `${ic("heart")}${on ? "いいね済み" : "いいね！"} <b>${num(base + (on ? 1 : 0))}</b>`;
+      const nav = `<div class="pp-actions pp-mnav">${e > 0 ? `<button type="button" class="pp-btn" data-go="manga/${m.id}/${e - 1}">◀ 前の話</button>` : ""}<button type="button" class="pp-btn" data-go="manga/${m.id}">作品トップ</button>${e < m.eps.length - 1 ? `<button type="button" class="pp-btn red" data-go="manga/${m.id}/${e + 1}">次の話 ▶</button>` : `<span class="pp-mnext">次回更新は明日0時！</span>`}</div>`;
+      return {
+        title: `${m.title} 第${e + 1}話「${x.title}」`, crumbs: [["マンガ", "manga"], [m.title, `manga/${m.id}`]], menu: "manga", sub: `作：${m.author} · 全話無料`,
+        main: `<div class="pp-mhead"><b>第${e + 1}話</b><h2>${esc(x.title)}</h2></div>
+          <div class="pp-koma">${x.lines.map((l, i) => `<div class="pp-panel"><span class="pp-pno">${i + 1}</span>${komaArt(m, e, i)}<span class="pp-bubble${l.length > 7 ? " long" : ""}">${esc(l)}</span></div>`).join("")}</div>
+          <div class="pp-mlike"><button type="button" class="pp-btn ${mangaLikes()[key] ? "" : "red"}" data-mlike>${likeBtn(!!mangaLikes()[key])}</button><small>読んだら押してね！作者のはげみになります</small></div>
+          ${nav}
+          ${box("作者からひとこと", `<p class="pp-mnote">${ic("pen-line")}第${e + 1}話を読んでいただきありがとうございます！${["感想はコミュニティ掲示板へどうぞ。", "明日も0時に更新します。", "いいね、本当にうれしいです。"][e % 3]}<br><small>— ${esc(m.author)}</small></p>`)}
+          ${box("この作品の話一覧", `<ul class="pp-links">${m.eps.map((y, i) => `<li class="${i === e ? "on" : ""}"><a href="#" data-go="manga/${m.id}/${i}">第${i + 1}話「${esc(y.title)}」</a><small>${mangaRead().includes(`${m.id}/${i}`) ? "既読" : '<span class="pp-tag">未読</span>'}</small></li>`).join("")}</ul>`)}`,
+        mount(root) {
+          root.addEventListener("click", (ev) => {
+            const btn = ev.target.closest("[data-mlike]");
+            if (!btn) return;
+            const l = mangaLikes();
+            l[key] ? delete l[key] : (l[key] = 1);
+            store.set("ptMangaLikes", l);
+            btn.classList.toggle("red", !l[key]);
+            btn.innerHTML = likeBtn(!!l[key]);
+          });
+        },
+      };
+    }
+    if (m) {
+      const fav = mangaFavs().includes(m.id);
+      return {
+        title: m.title, crumbs: [["マンガ", "manga"], [m.genre, `manga/g/${m.genre}`]], menu: "manga", sub: `${m.author} · ${m.genre}`,
+        main: `<div class="pp-product">${cover(m, "big")}<div>${table([["作者", esc(m.author)], ["ジャンル", m.genre], ["話数", `${m.eps.length}話（毎日0時更新）`], ["お気に入り", `${num(m.fans + (fav ? 1 : 0))}人`], ["料金", "全話無料"]])}<p class="pp-mdesc">${esc(m.desc)}</p><div class="pp-actions"><button type="button" class="pp-btn red" data-go="manga/${m.id}/0">第1話から読む</button><button type="button" class="pp-btn" data-go="manga/${m.id}/${latestEp(m)}">最新話を読む</button><button type="button" class="pp-btn" data-mfav>${ic("star")}${fav ? "お気に入り解除" : "お気に入りに追加"}</button></div></div></div>
+          ${box("話一覧", `<ul class="pp-eps">${m.eps.map((x, i) => `<li><a href="#" data-go="manga/${m.id}/${i}"><span class="pp-epthumb">${komaArt(m, i, 0)}</span><b>第${i + 1}話「${esc(x.title)}」</b><small>${i === latestEp(m) ? '<span class="pp-tag">最新</span>' : ""}${mangaRead().includes(`${m.id}/${i}`) ? "既読" : "無料で読む ▸"}</small></a></li>`).join("")}</ul>`)}
+          ${box("この作品を読んだ人はこんな作品も読んでいます", `<div class="pp-mgrid small">${MANGA.filter((x) => x.id !== m.id).slice(0, 4).map((x) => mangaCard(x)).join("")}</div>`)}`,
+        mount(root) {
+          root.addEventListener("click", (ev) => {
+            if (!ev.target.closest("[data-mfav]")) return;
+            const f = mangaFavs();
+            store.set("ptMangaFavs", f.includes(m.id) ? f.filter((x) => x !== m.id) : [...f, m.id]);
+            render();
+          });
+        },
+      };
+    }
+    const ranked = [...MANGA].sort((a, b) => b.fans - a.fans);
+    const favs = MANGA.filter((x) => mangaFavs().includes(x.id));
     return {
-      title: "マンガ", menu: "manga", sub: "4コママンガ 毎日更新 · 全話無料",
-      main: `<div class="pp-items">${MANGA.map((x) => `<a href="#" class="pp-item" data-go="manga/${x.id}">${thumb(`manga${x.id}`, x.icon, x.title)}<span>${x.title}</span><small>${x.author} · ${x.genre}</small><em>全${x.eps.length}話 無料</em></a>`).join("")}</div>`,
+      title: "マンガ", menu: "manga", sub: "Glaze!マンガ · 4コマ毎日更新 · 全話無料",
+      main: `<div class="pp-mbanner"><b>Glaze!マンガ</b><span>人気4コマが<em>全話無料</em>で読み放題！毎日0時更新</span></div>
+        <nav class="pp-tabs">${MANGA_GENRES.map((g) => `<a href="#" data-go="manga/g/${g}">${g}</a>`).join("")}</nav>
+        ${favs.length ? box(`${ic("star")}お気に入り`, `<div class="pp-mgrid small">${favs.map((x) => mangaCard(x)).join("")}</div>`) : ""}
+        ${box(`${ic("trophy")}人気ランキング`, `<div class="pp-mgrid">${ranked.slice(0, 3).map((x, i) => mangaCard(x, i + 1)).join("")}</div>`)}
+        ${box(`${ic("sparkles")}今日の更新`, `<ul class="pp-links">${MANGA.map((x) => `<li><a href="#" data-go="manga/${x.id}/${latestEp(x)}">${esc(x.title)} 第${x.eps.length}話「${esc(x.eps[latestEp(x)].title)}」</a><small>${esc(x.author)}${mangaRead().includes(`${x.id}/${latestEp(x)}`) ? "" : ' <span class="pp-tag">NEW</span>'}</small></li>`).join("")}</ul>`)}
+        ${box(`${ic("book-image")}作品一覧`, `<div class="pp-mgrid small">${MANGA.map((x) => mangaCard(x)).join("")}</div>`)}`,
     };
   };
 

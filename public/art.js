@@ -318,11 +318,68 @@
     return svgDoc(160, 120, c, `<g style="filter:hue-rotate(${hue}deg)">${body}</g>`);
   }
 
+  const MONO = { fill: "#fff", tone: "#d4d4d4", ink: "#111" };
+  function face(x, y, s, mood, k) {
+    const e = 8 * s, ey = y - 2 * s;
+    if (mood === 1) return `<path d="M${x - e - 4 * s} ${ey + 1 * s} q${4 * s} ${-6 * s} ${8 * s} 0 M${x + e - 4 * s} ${ey + 1 * s} q${4 * s} ${-6 * s} ${8 * s} 0" stroke="${k}" stroke-width="${2.2 * s}" fill="none" stroke-linecap="round"/><path d="M${x - 7 * s} ${y + 5 * s} q${7 * s} ${10 * s} ${14 * s} 0z" fill="${k}"/><path d="M${x - 3 * s} ${y + 9 * s} q${3 * s} ${2.5 * s} ${6 * s} 0" fill="#ff8a9a"/>`;
+    if (mood === 2) return `<circle cx="${x - e}" cy="${ey}" r="${4.2 * s}" fill="#fff" stroke="${k}" stroke-width="${1.6 * s}"/><circle cx="${x + e}" cy="${ey}" r="${4.2 * s}" fill="#fff" stroke="${k}" stroke-width="${1.6 * s}"/><circle cx="${x - e}" cy="${ey}" r="${1 * s}" fill="${k}"/><circle cx="${x + e}" cy="${ey}" r="${1 * s}" fill="${k}"/><path d="M${x - 7 * s} ${y + 9 * s} q${2.3 * s} ${-3 * s} ${4.6 * s} 0 t${4.6 * s} 0 t${4.6 * s} 0" stroke="${k}" stroke-width="${1.8 * s}" fill="none"/>`;
+    if (mood === 3) return `<path d="M${x - e - 4 * s} ${ey} h${8 * s} M${x + e - 4 * s} ${ey} h${8 * s}" stroke="${k}" stroke-width="${2.2 * s}" stroke-linecap="round"/><path d="M${x - 4 * s} ${y + 8 * s} h${8 * s}" stroke="${k}" stroke-width="${1.8 * s}" stroke-linecap="round"/>`;
+    return `<ellipse cx="${x - e}" cy="${ey}" rx="${2.6 * s}" ry="${3.6 * s}" fill="${k}"/><ellipse cx="${x + e}" cy="${ey}" rx="${2.6 * s}" ry="${3.6 * s}" fill="${k}"/><circle cx="${x - e + 0.9 * s}" cy="${ey - 1.3 * s}" r="${0.9 * s}" fill="#fff"/><circle cx="${x + e + 0.9 * s}" cy="${ey - 1.3 * s}" r="${0.9 * s}" fill="#fff"/><path d="M${x - 5 * s} ${y + 6 * s} q${5 * s} ${5 * s} ${10 * s} 0" stroke="${k}" stroke-width="${1.8 * s}" fill="none" stroke-linecap="round"/>`;
+  }
+  function chara(kind, x, y, s, mood, p) {
+    const { fill: f, tone: t, ink: k } = p;
+    const st = `stroke="${k}" stroke-width="${2.4 * s}" stroke-linejoin="round" stroke-linecap="round"`;
+    const legs = (dy, gap = 9) => `<path d="M${x - gap * s} ${y + dy * s} v${12 * s} h${-5 * s} M${x + gap * s} ${y + dy * s} v${12 * s} h${5 * s}" fill="none" ${st}/>`;
+    const arms = (w, ay, up) => `<path d="M${x - w * s} ${y + ay * s} l${-12 * s} ${(up ? -14 : 8) * s} M${x + w * s} ${y + ay * s} l${12 * s} ${(up ? -14 : 8) * s}" fill="none" ${st}/>`;
+    const up = mood === 1 || mood === 2;
+    if (kind === "if") return `${legs(28)}${arms(28, 2, up)}<path d="M${x} ${y - 34 * s} L${x + 34 * s} ${y} L${x} ${y + 34 * s} L${x - 34 * s} ${y}z" fill="${f}" ${st}/><path d="M${x - 22 * s} ${y + 12 * s} L${x} ${y + 34 * s} L${x + 22 * s} ${y + 12 * s}" fill="${t}" stroke="none"/><text x="${x}" y="${y - 13 * s}" font-family="monospace" font-weight="bold" font-size="${11 * s}" text-anchor="middle" fill="${k}">if</text>${face(x, y + 6 * s, s * 0.8, mood, k)}`;
+    if (kind === "donut") return `${legs(20, 14)}${arms(34, 4, up)}<ellipse cx="${x}" cy="${y}" rx="${36 * s}" ry="${27 * s}" fill="${f}" ${st}/><path d="M${x - 30 * s} ${y - 4 * s} q${6 * s} ${-20 * s} ${30 * s} ${-20 * s} t${30 * s} ${20 * s} q${-6 * s} ${6 * s} ${-10 * s} 0 q${-6 * s} ${8 * s} ${-12 * s} 0 q${-6 * s} ${8 * s} ${-14 * s} 0 q${-8 * s} ${6 * s} ${-12 * s} 0z" fill="${t}"/><ellipse cx="${x}" cy="${y - 12 * s}" rx="${9 * s}" ry="${5 * s}" fill="#fff" ${st}/>${[-20, -12, 14, 22].map((dx, i) => `<path d="M${x + dx * s} ${y - (8 + (i % 2) * 6) * s} l${3 * s} ${-2 * s}" ${st}/>`).join("")}${face(x, y + 8 * s, s * 0.85, mood, k)}`;
+    if (kind === "warrior") return `${legs(22)}<path d="M${x - 20 * s} ${y + 6 * s} h${40 * s} l${4 * s} ${18 * s} h${-48 * s}z" fill="${t}" ${st}/><path d="M${x + 26 * s} ${y + 10 * s} l${18 * s} ${(up ? -40 : -20) * s}" ${st}/><path d="M${x + 40 * s} ${y + (up ? -26 : -6) * s} l${8 * s} ${4 * s}" ${st}/><circle cx="${x - 30 * s}" cy="${y + 14 * s}" r="${12 * s}" fill="${f}" ${st}/><text x="${x - 30 * s}" y="${y + 18 * s}" font-family="sans-serif" font-weight="bold" font-size="${10 * s}" text-anchor="middle" fill="${k}">pt</text><path d="M${x - 22 * s} ${y - 22 * s} l${4 * s} ${-14 * s} l${6 * s} ${8 * s} l${6 * s} ${-12 * s} l${6 * s} ${12 * s} l${6 * s} ${-10 * s} l${4 * s} ${16 * s}" fill="${k}" ${st}/><circle cx="${x}" cy="${y - 10 * s}" r="${22 * s}" fill="${f}" ${st}/><path d="M${x - 22 * s} ${y - 20 * s} h${44 * s} v${7 * s} h${-44 * s}z" fill="${t}" ${st}/><text x="${x}" y="${y - 14.5 * s}" font-family="sans-serif" font-weight="bold" font-size="${6 * s}" text-anchor="middle" fill="#fff">×50</text>${face(x, y - 2 * s, s * 0.8, mood, k)}`;
+    if (kind === "cat") return `<path d="M${x - 18 * s} ${y + 14 * s} h${36 * s} l${4 * s} ${22 * s} h${-44 * s}z" fill="${f}" ${st}/><path d="M${x} ${y + 15 * s} l${-4 * s} ${6 * s} l${4 * s} ${14 * s} l${4 * s} ${-14 * s}z" fill="${t}" ${st}/><path d="M${x - 26 * s} ${y - 14 * s} l${2 * s} ${-22 * s} l${14 * s} ${10 * s}z M${x + 26 * s} ${y - 14 * s} l${-2 * s} ${-22 * s} l${-14 * s} ${10 * s}z" fill="${f}" ${st}/><ellipse cx="${x}" cy="${y - 4 * s}" rx="${30 * s}" ry="${24 * s}" fill="${f}" ${st}/><path d="M${x - 14 * s} ${y - 26 * s} q${4 * s} ${6 * s} 0 ${10 * s} M${x} ${y - 28 * s} v${9 * s} M${x + 14 * s} ${y - 26 * s} q${-4 * s} ${6 * s} 0 ${10 * s}" stroke="${t}" stroke-width="${3 * s}" fill="none"/><path d="M${x - 34 * s} ${y} l${12 * s} ${2 * s} M${x - 34 * s} ${y + 6 * s} l${12 * s} ${-1 * s} M${x + 34 * s} ${y} l${-12 * s} ${2 * s} M${x + 34 * s} ${y + 6 * s} l${-12 * s} ${-1 * s}" stroke="${k}" stroke-width="${1.2 * s}"/>${mood === 0 ? `<ellipse cx="${x - 9 * s}" cy="${y - 6 * s}" rx="${2.6 * s}" ry="${3.6 * s}" fill="${k}"/><ellipse cx="${x + 9 * s}" cy="${y - 6 * s}" rx="${2.6 * s}" ry="${3.6 * s}" fill="${k}"/><path d="M${x - 6 * s} ${y + 4 * s} q${3 * s} ${4 * s} ${6 * s} 0 q${3 * s} ${4 * s} ${6 * s} 0" stroke="${k}" stroke-width="${1.6 * s}" fill="none"/>` : face(x, y - 4 * s, s * 0.85, mood, k)}`;
+    if (kind === "robot") return `${legs(30, 8)}${arms(18, 14, up)}<rect x="${x - 18 * s}" y="${y + 8 * s}" width="${36 * s}" height="${24 * s}" fill="${t}" ${st}/><path d="M${x} ${y - 26 * s} v${-10 * s}" ${st}/><circle cx="${x}" cy="${y - 38 * s}" r="${4 * s}" fill="${t}" ${st}/><rect x="${x - 28 * s}" y="${y - 26 * s}" width="${56 * s}" height="${36 * s}" rx="${8 * s}" fill="${f}" ${st}/><rect x="${x - 21 * s}" y="${y - 20 * s}" width="${42 * s}" height="${24 * s}" rx="${4 * s}" fill="#fff" stroke="${k}" stroke-width="${1.4 * s}"/>${face(x, y - 8 * s, s * 0.75, mood, k)}<circle cx="${x - 30 * s}" cy="${y - 8 * s}" r="${4 * s}" fill="${t}" ${st}/><circle cx="${x + 30 * s}" cy="${y - 8 * s}" r="${4 * s}" fill="${t}" ${st}/>`;
+    if (kind === "clock") return `${legs(28, 12)}${arms(30, 4, up)}<circle cx="${x - 20 * s}" cy="${y - 28 * s}" r="${9 * s}" fill="${t}" ${st}/><circle cx="${x + 20 * s}" cy="${y - 28 * s}" r="${9 * s}" fill="${t}" ${st}/><path d="M${x} ${y - 32 * s} v${-6 * s} M${x - 6 * s} ${y - 40 * s} h${12 * s}" ${st}/><circle cx="${x}" cy="${y}" r="${31 * s}" fill="${t}" ${st}/><circle cx="${x}" cy="${y}" r="${25 * s}" fill="${f}" ${st}/>${Array.from({ length: 12 }, (_, i) => { const a = (i / 12) * Math.PI * 2; return `<path d="M${(x + Math.cos(a) * 21 * s).toFixed(1)} ${(y + Math.sin(a) * 21 * s).toFixed(1)} L${(x + Math.cos(a) * 24 * s).toFixed(1)} ${(y + Math.sin(a) * 24 * s).toFixed(1)}" stroke="${k}" stroke-width="${1.4 * s}"/>`; }).join("")}${face(x, y + 2 * s, s * 0.8, mood, k)}`;
+    return "";
+  }
+  function effects(mood, x, y, s, R) {
+    if (mood === 1) return Array.from({ length: 4 }, (_, i) => { const px = x + (i % 2 ? 46 : -50) * s + R() * 8, py = y - 30 * s + i * 16 * s; return `<path d="M${px} ${py - 7} L${px + 2} ${py - 2} L${px + 7} ${py} L${px + 2} ${py + 2} L${px} ${py + 7} L${px - 2} ${py + 2} L${px - 7} ${py} L${px - 2} ${py - 2}z" fill="#fff" stroke="#111" stroke-width="1.2"/>`; }).join("");
+    if (mood === 2) return `<path d="M${x + 34 * s} ${y - 36 * s} q${6 * s} ${8 * s} 0 ${12 * s} q${-6 * s} ${-4 * s} 0 ${-12 * s}z" fill="#fff" stroke="#111" stroke-width="1.4"/>${Array.from({ length: 5 }, (_, i) => `<path d="M${x - 16 * s + i * 8 * s} ${y - 52 * s} v${14 * s}" stroke="#111" stroke-width="1.2"/>`).join("")}<text x="${x - 58 * s}" y="${y - 24 * s}" font-family="sans-serif" font-weight="900" font-size="${22 * s}" fill="#111" transform="rotate(-12 ${x - 58 * s} ${y - 24 * s})">!!</text>`;
+    if (mood === 3) return `<text x="${x + 38 * s}" y="${y - 30 * s}" font-family="sans-serif" font-weight="bold" font-size="${14 * s}" fill="#111">Z</text><text x="${x + 50 * s}" y="${y - 44 * s}" font-family="sans-serif" font-weight="bold" font-size="${10 * s}" fill="#111">z</text><text x="${x + 58 * s}" y="${y - 54 * s}" font-family="sans-serif" font-weight="bold" font-size="${7 * s}" fill="#111">z</text>`;
+    return "";
+  }
+  function komaSvg(kind, mood, seed) {
+    const c = ctx();
+    const R = rng(`k${seed}`);
+    const W = 360, H = 200, x = 104, y = 112, s = 1.25;
+    c.defs.push(`<pattern id="tone" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1" fill="#9a9a9a"/></pattern>`);
+    let bg = `<rect width="${W}" height="${H}" fill="#fff"/>`;
+    if (mood === 0) bg += `<rect y="${H - 34}" width="${W}" height="34" fill="url(#tone)"/><path d="M0 ${H - 34} H${W}" stroke="#111" stroke-width="1.5"/>${R() > 0.5 ? `<rect x="196" y="22" width="56" height="44" fill="#fff" stroke="#111" stroke-width="1.5"/><path d="M224 22 v44 M196 44 h56" stroke="#111" stroke-width="1.2"/>` : `<circle cx="226" cy="40" r="16" fill="#fff" stroke="#111" stroke-width="1.5"/><path d="M226 30 v10 l7 4" stroke="#111" stroke-width="1.5" fill="none"/>`}`;
+    else if (mood === 1) bg += Array.from({ length: 36 }, (_, i) => { const a = (i / 36) * Math.PI * 2; return `<path d="M${x + Math.cos(a) * 64} ${y + Math.sin(a) * 64} L${x + Math.cos(a) * 400} ${y + Math.sin(a) * 400}" stroke="#bbb" stroke-width="${0.6 + R()}"/>`; }).join("");
+    else if (mood === 2) bg += `<rect width="${W}" height="${H}" fill="#fff"/>${Array.from({ length: 70 }, (_, i) => { const a = (i / 70) * Math.PI * 2 + R() * 0.04, r0 = 70 + R() * 40, w = 0.012 + R() * 0.02; return `<path d="M${x + Math.cos(a - w) * 420} ${y + Math.sin(a - w) * 420} L${x + Math.cos(a) * r0} ${y + Math.sin(a) * r0} L${x + Math.cos(a + w) * 420} ${y + Math.sin(a + w) * 420}z" fill="#111"/>`; }).join("")}`;
+    else bg += `<rect width="${W}" height="${H}" fill="url(#tone)"/>${Array.from({ length: 14 }, () => { const yy = R() * H; return `<path d="M${R() * W} ${yy} h${30 + R() * 90}" stroke="#fff" stroke-width="${1 + R() * 2}"/>`; }).join("")}`;
+    return svgDoc(W, H, c, `${bg}${chara(kind, x, y, s, mood, MONO)}${effects(mood, x, y, s, R)}`);
+  }
+  const COVER = { if: ["#bfe0ff", "#5a9ef0", "#1c5cc4"], donut: ["#f3c27a", "#ff8fb8", "#d0507c"], warrior: ["#ffe0b8", "#e60012", "#7a0010"], cat: ["#ffd08a", "#3a5fcd", "#c06a10"], robot: ["#e8eef6", "#4fd3e4", "#0e7f9a"], clock: ["#ffd23a", "#e8343a", "#c27a00"] };
+  function coverSvg(m) {
+    const c = ctx();
+    const [f, t, dark] = COVER[m.char] ?? COVER.if;
+    const W = 120, H = 160;
+    const title = m.title.length > 6 ? 15 : 20;
+    return svgDoc(W, H, c, `<rect width="${W}" height="${H}" fill="${c.lg([[0, "#fff"], [1, shade(t, 0.55)]])}"/>
+      ${Array.from({ length: 24 }, (_, i) => { const a = (i / 24) * Math.PI * 2; return `<path d="M60 96 L${60 + Math.cos(a) * 160} ${96 + Math.sin(a) * 160}" stroke="${shade(t, 0.7)}" stroke-width="5"/>`; }).join("")}
+      ${chara(m.char, 60, 100, 0.95, 1, { fill: f, tone: t, ink: "#222" })}
+      <rect y="0" width="${W}" height="38" fill="${c.lg([[0, shade(dark, 0.2)], [1, dark]])}"/>
+      ${outlined(60, 27, m.title, title, "#fff", "#000", 3)}
+      <rect x="4" y="42" width="34" height="13" fill="#ffeb3b" stroke="#c00" stroke-width="1"/>${text(21, 52, m.genre, 8, "#c00")}
+      <rect y="${H - 18}" width="${W}" height="18" fill="#fff" opacity=".85"/>${text(60, H - 5, m.author, 9, "#333")}`);
+  }
+
   const img = (svg, alt, cls = "") => svg ? `<img class="pp-art ${cls}" src="${uri(svg)}" alt="${esc(alt || "")}" draggable="false">` : "";
   window.ptArt = {
     has: (icon) => !!P[ITEM_ART[icon] || icon],
     product: (icon, seed, name = "", lot = false) => img(productSvg((lot ? LOT_ART[icon] : ITEM_ART[icon]) || icon, seed, name), name),
     video: (v) => img(videoSvg(v), v.title),
     photo: (seed, alt, kind) => img(photoSvg(seed, kind), alt),
+    koma: (kind, mood, seed) => img(komaSvg(kind, mood, seed), ""),
+    cover: (m) => img(coverSvg(m), m.title),
   };
 })();

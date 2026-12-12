@@ -249,11 +249,48 @@ th.sat { color: #0050c8; }
 .pp-profile small { color: #666; font-size: 10px; }
 .pp-profile p { font-size: 11px; text-align: left; color: #444; }
 
-.pp-koma { display: grid; gap: 4px; max-width: 360px; margin: 0 auto; }
-.pp-panel { position: relative; height: 150px; border: 2px solid #222; background: repeating-radial-gradient(circle at 80% 20%, #fff 0 6px, #f2f2f2 6px 7px); display: grid; place-items: center; }
-.pp-panel .slop-ic { width: 56px; height: 56px; color: #222; margin: 0; }
-.pp-bubble { position: absolute; top: 8px; left: 10px; background: #fff; border: 2px solid #222; border-radius: 50% !important; padding: 8px 12px; font-weight: bold; font-size: 13px; max-width: 70%; }
-.pp-panel.p3 { background: repeating-conic-gradient(#fff 0 6deg, #ffe7e7 6deg 12deg); }
+.pp-koma { display: grid; gap: 10px; width: 100%; max-width: 380px; margin: 8px auto; padding: 10px; background: #fff; border: 1px solid #ccc; }
+.pp-panel { position: relative; aspect-ratio: 360 / 200; border: 2px solid #111; background: #fff; overflow: hidden; }
+.pp-panel > img.pp-art { display: block; width: 100%; height: 100%; }
+.pp-panel > .slop-ic { width: 56px; height: 56px; margin: 40px; }
+.pp-pno { position: absolute; left: 0; top: 0; z-index: 1; background: #111; color: #fff; font: bold 10px/1 sans-serif; padding: 2px 4px; }
+.pp-bubble { position: absolute; right: 14px; top: 10px; bottom: 10px; display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; text-orientation: upright; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cellipse cx='50' cy='50' rx='48' ry='48.5' fill='white' stroke='%23111' stroke-width='3' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat; padding: 16px 14px; font: bold 15px/1.25 "Hiragino Mincho ProN", "MS PMincho", serif; letter-spacing: 1px; color: #111; max-width: 46%; }
+.pp-bubble.long { font-size: 13px; text-orientation: mixed; }
+.pp-mhead { display: flex; align-items: baseline; gap: 8px; border-bottom: 2px solid #e60012; padding-bottom: 4px; }
+.pp-mhead b { background: #e60012; color: #fff; padding: 1px 6px; font-size: 12px; }
+.pp-mhead h2 { font-size: 18px; margin: 0; }
+.pp-mlike { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 6px 0; }
+.pp-mlike small { color: #888; font-size: 10px; }
+.pp-mnav { justify-content: center; }
+.pp-mnext { color: #e60012; font-weight: bold; font-size: 12px; align-self: center; }
+.pp-mnote { font-size: 12px; }
+.pp-mnote small { color: #888; }
+.pp-links li.on a { font-weight: bold; color: #e60012; }
+.pp-cover { position: relative; aspect-ratio: 3 / 4; border: 1px solid #999; background: #fff; overflow: hidden; }
+.pp-cover > img.pp-art { display: block; width: 100%; height: 100%; }
+.pp-product > .pp-cover.big { width: 180px; flex: none; }
+.pp-mdesc { font-size: 12px; margin: 6px 0; }
+.pp-mgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.pp-mgrid.small { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+.pp-mcard { position: relative; display: grid; gap: 2px; padding: 4px; border: 1px solid #ddd; background: #fff; color: #222; text-decoration: none; font-size: 11px; }
+.pp-mcard:hover { border-color: #e60012; background: #fff8f0; }
+.pp-mcard b { color: #0033cc; text-decoration: underline; font-size: 12px; }
+.pp-mcard small { color: #666; font-size: 10px; }
+.pp-mcard em { font-style: normal; color: #e60012; font-size: 10px; }
+.pp-mrank { position: absolute; left: 0; top: 0; z-index: 1; width: 24px; height: 24px; display: grid; place-items: center; font: bold 13px sans-serif; font-style: normal; color: #fff; background: #999; }
+.pp-mrank.r1 { background: #d4a000; }
+.pp-mrank.r2 { background: #8a96a8; }
+.pp-mrank.r3 { background: #b06a2a; }
+.pp-mbanner { display: flex; align-items: center; gap: 12px; padding: 10px 14px; margin-bottom: 6px; color: #fff; background: linear-gradient(90deg, #ff7a00, #e60012); border: 1px solid #a00; }
+.pp-mbanner b { font-size: 22px; font-style: italic; text-shadow: 2px 2px 0 #900; }
+.pp-mbanner em { font-style: normal; color: #ffeb3b; font-weight: bold; font-size: 15px; }
+.pp-eps { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.pp-eps a { display: grid; grid-template-columns: 108px 1fr auto; align-items: center; gap: 8px; padding: 4px; border-bottom: 1px dotted #ccc; color: #0033cc; text-decoration: none; }
+.pp-eps a:hover { background: #fff8f0; }
+.pp-eps b { text-decoration: underline; font-size: 13px; }
+.pp-eps small { color: #666; font-size: 11px; }
+.pp-epthumb { aspect-ratio: 360 / 200; border: 1px solid #111; overflow: hidden; }
+.pp-epthumb img.pp-art { display: block; width: 100%; height: 100%; }
 
 .pp-thread dt { font-size: 11px; color: #008000; margin-top: 6px; }
 .pp-thread dt b { color: #008000; }
