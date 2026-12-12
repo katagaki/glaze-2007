@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"><defs><filter id="sh" x="-15%" y="-15%" width="140%" height="140%"><feDropShadow dx=".5" dy=".8" stdDeviation=".55" flood-color="#000" flood-opacity=".32"/></filter></defs><g filter="url(#sh)" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="r" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="22"><stop offset="0" stop-color="#ff6a6a" stop-opacity="1"/><stop offset="1" stop-color="#b80c1e" stop-opacity="1"/></linearGradient><linearGradient id="y" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff2a0"/><stop offset="1" stop-color="#e3a000"/></linearGradient></defs>
+    <rect x="3.5" y="11" width="17" height="10.5" fill="url(#r)" stroke="#7a0010" stroke-width="1.2"/>
+    <rect x="2.2" y="7.5" width="19.6" height="4" fill="url(#r)" stroke="#7a0010" stroke-width="1.2"/>
+    <rect x="10.6" y="7.5" width="2.8" height="14" fill="url(#y)" stroke="#9a6400" stroke-width=".8"/>
+    <path d="M12 7.3C10.6 4 7 2.8 6 4.6c-.9 1.7 1.9 3 6 2.7Zm0 0c1.4-3.3 5-4.5 6-2.7.9 1.7-1.9 3-6 2.7Z" fill="#ffd23a" stroke="#9a6400" stroke-width="1"/></g></svg>

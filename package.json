@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "description": "A ChatGPT-style chat app with an offline rule-based bot",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "build": "node build-static.js"
   },
   "type": "module",
   "dependencies": {

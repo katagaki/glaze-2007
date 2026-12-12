@@ -3,8 +3,9 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
-import { respond, makeTitle, chunkReply, reason, memoryIntent, RULE_COUNT } from "./bot.js";
+import { respond, makeTitle, chunkReply, reason, memoryIntent, RULE_COUNT } from "./public/bot.js";
 import { oldIcon } from "./oldicons.js";
+import { VENDOR_FILES } from "./vendor-files.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 3000;
@@ -34,17 +35,9 @@ const STATIC_FILES = {
   "/retro.css": ["public/retro.css", "text/css; charset=utf-8"],
   "/toolbar.js": ["public/toolbar.js", "text/javascript; charset=utf-8"],
   "/toolbar.css": ["public/toolbar.css", "text/css; charset=utf-8"],
-  "/vendor/marked.js": ["node_modules/marked/lib/marked.umd.js", "text/javascript; charset=utf-8"],
-  "/vendor/purify.js": ["node_modules/dompurify/dist/purify.min.js", "text/javascript; charset=utf-8"],
-  "/vendor/highlight.js": ["node_modules/@highlightjs/cdn-assets/highlight.min.js", "text/javascript; charset=utf-8"],
-  "/vendor/hl-light.css": ["node_modules/@highlightjs/cdn-assets/styles/github.min.css", "text/css; charset=utf-8"],
-  "/vendor/hl-dark.css": ["node_modules/@highlightjs/cdn-assets/styles/github-dark.min.css", "text/css; charset=utf-8"],
-  "/fonts/inter.woff2": ["node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2", "font/woff2"],
-  "/fonts/space-grotesk.woff2": ["node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2", "font/woff2"],
-  "/fonts/plus-jakarta-sans.woff2": ["node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2", "font/woff2"],
-  "/fonts/jetbrains-mono.woff2": ["node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2", "font/woff2"],
-  "/fonts/instrument-serif.woff2": ["node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2", "font/woff2"],
-  "/fonts/instrument-serif-italic.woff2": ["node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2", "font/woff2"],
+  "/local-api.js": ["public/local-api.js", "text/javascript; charset=utf-8"],
+  "/bot.js": ["public/bot.js", "text/javascript; charset=utf-8"],
+  ...VENDOR_FILES,
 };
 
 const conversations = new Map();

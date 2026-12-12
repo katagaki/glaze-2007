@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"><defs><filter id="sh" x="-15%" y="-15%" width="140%" height="140%"><feDropShadow dx=".5" dy=".8" stdDeviation=".55" flood-color="#000" flood-opacity=".32"/></filter></defs><g filter="url(#sh)" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="a" gradientUnits="userSpaceOnUse" x1="0" y1="6" x2="0" y2="14.5"><stop offset="0" stop-color="#c4e2ff" stop-opacity="1"/><stop offset="1" stop-color="#3a80d6" stop-opacity="1"/></linearGradient></defs>
+    <path d="M1.6 3.6h2.9l2.7 12.2h12.1" fill="none" stroke="#2f3644" stroke-width="1.9"/>
+    <path d="M5.3 6.1h16.2l-2 8.2H7.1z" fill="url(#a)" stroke="#1c4c8c" stroke-width="1.2"/>
+    <path d="M9.2 6.6l.8 7.2M13.2 6.6v7.2M17.2 6.6l-.8 7.2M6.2 10.2h14.4" fill="none" stroke="#eaf5ff" stroke-width=".8"/>
+    <circle cx="9" cy="19.6" r="1.9" fill="#444" stroke="#111" stroke-width=".8"/><circle cx="17.6" cy="19.6" r="1.9" fill="#444" stroke="#111" stroke-width=".8"/>
+    <circle cx="8.5" cy="19.1" r=".55" fill="#bbb"/><circle cx="17.1" cy="19.1" r=".55" fill="#bbb"/></g></svg>
