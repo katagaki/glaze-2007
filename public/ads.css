@@ -514,3 +514,18 @@ body.pt-portal .app .slop-rightbar { display: flex !important; }
 body.pt-portal *, body.pt-portal *::before, body.pt-portal *::after { transition: none !important; }
 body.pt-portal :is(.conv-item, #new-chat, .upgrade-card button, .send-btn, .slop-card, .slop-chip, .slop-feedback button, .slop-avatar-picker button, .slop-persona, .slop-accent, .suggestion, .pp-kuji button, .glaze-brand svg):hover,
 body.pt-portal .glaze-brand:hover :is(svg, img) { transform: none !important; filter: none !important; }
+
+@media (max-width: 900px) {
+  .pt-mast { gap: 12px; padding: 5px 10px; }
+  .pt-logo b { font-size: 26px; }
+  body.pt-portal .pt-search-row input { height: 26px !important; min-height: 0 !important; padding: 3px 8px !important; font-size: 13px; }
+  .pt-search-row button { padding: 0 14px; font-size: 13px; }
+  .pt-nav { position: relative; flex-wrap: nowrap; overflow: hidden; padding: 0 118px 0 4px; }
+  .pt-nav a { flex: none; padding: 5px 6px; font-size: 12px; }
+  .pt-nav .pt-new { display: none; }
+  .pt-nav-more { position: absolute !important; right: 0; top: 0; bottom: 0; background: linear-gradient(#fdfdfd, #e9e9e9); border-left: 1px solid #ccc; box-shadow: -14px 0 10px -6px #eee !important; }
+  .px-headads .px-textads { flex-wrap: nowrap; overflow: hidden; justify-content: flex-start; white-space: nowrap; }
+  body.pt-portal .sidebar { --sidebar-w: 212px; }
+  body.pt-portal .app .slop-rightbar, body.pt-portal .slop-rb-toggle { display: none !important; }
+  .pt-rail { right: 2px; transform: scale(0.72); transform-origin: right center; }
+}
