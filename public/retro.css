@@ -1,0 +1,85 @@
+html { scroll-behavior: auto !important; }
+html, html * { scrollbar-width: auto !important; scrollbar-color: auto !important; }
+
+/* No rounded corners, drop shadows, frosted glass or gradient text */
+:is(html, :root, #x, #y, #z) body.pt-portal *, :is(html, #x, #y, #z) body.pt-portal *::before, :is(html, #x, #y, #z) body.pt-portal *::after { border-radius: 0 !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+body.pt-portal :is(.slop-rb-title, .slop-gradient-text, [class*="gradient-text"]), body.pt-portal .topbar :is(span, strong), body.pt-portal .slop-rightbar strong {
+  -webkit-text-fill-color: currentColor !important; background-image: none !important;
+}
+body.pt-portal .slop-rb-title { color: #222 !important; }
+body.pt-portal :is(.slop-ticker-track, .slop-rb-list, .slop-scroll-fade) { mask-image: none !important; -webkit-mask-image: none !important; }
+body.pt-portal .pt-rail { filter: none !important; }
+body.pt-portal .pt-rail button { border: 2px outset #fff !important; }
+
+/* Symbols instead of outline SVG icons and emoji */
+body.pt-portal .rt-sym {
+  -webkit-mask: none !important; mask: none !important; background: none !important;
+  width: auto !important; height: auto !important; min-width: 0 !important;
+  display: inline-block !important; vertical-align: baseline !important;
+  color: var(--rt-color, currentColor) !important; -webkit-text-fill-color: var(--rt-color, currentColor) !important;
+  font: normal 1em/1 "MS PGothic", "Osaka", "Hiragino Kaku Gothic ProN", sans-serif !important;
+  font-size: var(--rt-size, 1em) !important; font-style: normal !important;
+}
+body.pt-portal .rt-sym > * { display: none !important; }
+body.pt-portal .rt-sym::before { content: attr(data-sym); display: inline !important; position: static !important; background: none !important; -webkit-mask: none !important; mask: none !important; width: auto !important; height: auto !important; }
+body.pt-portal .rt-sym::after { display: none !important; }
+body.pt-portal :is(.slop-tile, .slop-tile.big, .slop-tile.small) { background: none !important; border: 0 !important; width: auto !important; height: auto !important; min-width: 0 !important; padding: 0 2px !important; }
+
+/* Text labels instead of SVG icon buttons */
+body.pt-portal .rt-textbtn > svg { display: none !important; }
+body.pt-portal .rt-textbtn { width: auto !important; min-width: 0 !important; padding: 1px 5px !important; font: 11px "MS PGothic", "Hiragino Kaku Gothic ProN", sans-serif !important; color: #0033cc !important; background: none !important; border: 0 !important; text-decoration: underline; }
+body.pt-portal .rt-textbtn:hover { color: #e60012 !important; }
+body.pt-portal .rt-btxt { white-space: nowrap; }
+body.pt-portal :is(.conv-menu, .thinking-toggle).rt-textbtn { text-decoration: none; font-size: 9px !important; color: #666 !important; }
+body.pt-portal #send.rt-send { width: auto !important; min-width: 56px; height: 26px !important; padding: 0 10px !important; border: 2px outset #f0f0f0 !important; background: #e0e0e0 !important; color: #000 !important; }
+body.pt-portal #send.rt-send:active { border-style: inset !important; }
+body.pt-portal #send.rt-send:disabled { color: #999 !important; }
+body.pt-portal #send.rt-send > svg { display: none !important; }
+body.pt-portal #send.rt-send::after { content: "送信"; font: bold 13px "MS PGothic", "Hiragino Kaku Gothic ProN", sans-serif; }
+body.pt-portal .app.busy #send.rt-send::after { content: "停止"; }
+
+/* Checkboxes instead of iOS switches */
+body.pt-portal .slop-switch { width: 13px !important; height: 13px !important; background: #fff !important; border: 1px solid #555 !important; padding: 0 !important; flex: none; display: inline-grid !important; place-items: center; }
+body.pt-portal .slop-switch::after { content: "" !important; position: static !important; width: auto !important; height: auto !important; background: none !important; transform: none !important; font: bold 11px/1 sans-serif; color: #000; }
+body.pt-portal .slop-switch.on { background: #fff !important; }
+body.pt-portal .slop-switch.on::after { content: "✓" !important; }
+body.pt-portal .slop-toggle { padding: 2px !important; }
+
+/* Radio buttons instead of segmented controls */
+body.pt-portal .slop-seg { display: flex !important; flex-wrap: wrap; gap: 2px 10px !important; padding: 2px 0 !important; background: none !important; border: 0 !important; }
+body.pt-portal:is(#x, body) .slop-seg button, body.pt-portal:is(#x, body) .slop-seg button:hover { background: none !important; border: 0 !important; color: #000 !important; padding: 1px 0 !important; font-weight: normal !important; text-decoration: none !important; }
+body.pt-portal .slop-seg button::before { content: "○"; margin-right: 2px; color: #333; }
+body.pt-portal .slop-seg button.on::before { content: "●"; }
+body.pt-portal:is(#x, body) .slop-seg button.on { color: #000 !important; font-weight: bold !important; }
+
+/* Plain native form controls */
+body.pt-portal .rt-hidden { display: none !important; }
+body.pt-portal .rt-range { font: 12px sans-serif; }
+body.pt-portal :is(input[type="text"], input[type="search"], input[type="email"], input[type="password"], input[type="number"], input:not([type]), textarea, select) { border: 2px inset #ddd !important; background-color: #fff !important; color: #000 !important; outline-offset: 0 !important; }
+body.pt-portal :is(input[type="checkbox"], input[type="radio"]) { accent-color: auto !important; appearance: auto !important; }
+body.pt-portal #composer { border: 2px inset #ddd !important; }
+body.pt-portal #composer #input { border: 0 !important; }
+
+/* Old-style animation: things blink, nothing glides */
+@keyframes pt-pulse { 50% { visibility: hidden; } }
+@keyframes pulse { 50% { visibility: hidden; } }
+@keyframes ping-soft { 50% { visibility: hidden; } }
+@keyframes ping { 50% { visibility: hidden; } }
+@keyframes pt-slide { from { } }
+@keyframes pt-slide-up { from { } }
+@keyframes pt-wiggle { from { } }
+@keyframes wiggle { from { } }
+@keyframes float { from { } }
+@keyframes slide-in { from { } }
+@keyframes pp-pop { from { } }
+@keyframes holo { from { } }
+@keyframes shimmer { from { } }
+@keyframes px-shine { from { } }
+@keyframes party { from { } }
+@keyframes flash { 50% { visibility: hidden; } }
+body.pt-portal :is(.pt-mega-slides button, .pt-pop-cta, [style*="pulse"]) { animation-timing-function: steps(1) !important; }
+body.pt-portal .px-banner::after { display: none !important; }
+body.pt-portal .rt-marquee { display: block; white-space: nowrap; line-height: inherit; }
+body.pt-portal .slop-ticker-label .rt-sym { display: none !important; }
+body.pt-portal .slop-ticker-label { white-space: nowrap; display: flex !important; align-items: center; background: #e60012 !important; letter-spacing: 0 !important; }
+body.pt-portal:is(#x, body) select.rt-range { width: auto !important; min-width: 0 !important; height: auto !important; padding: 1px 2px !important; font: 12px "MS PGothic", "Hiragino Kaku Gothic ProN", sans-serif !important; appearance: auto !important; background-image: none !important; }
