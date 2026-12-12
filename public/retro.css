@@ -21,13 +21,13 @@ body.pt-portal:is(#x, body) .rt-old {
 }
 body.pt-portal .rt-old > :not(.slop-emo-t), body.pt-portal .rt-old::before, body.pt-portal .rt-old::after { display: none !important; }
 body.pt-portal .rt-btnimg { width: 16px; height: 16px; }
-body.pt-portal .rt-imgbtn { display: inline-flex !important; align-items: center; gap: 2px; }
+body.pt-portal:is(#x, body) .rt-imgbtn { display: inline-flex !important; align-items: center; gap: 2px; }
 body.pt-portal:is(#x, body) .slop-ic.rt-old:not(.slop-emo):has(+ .slop-emo) { display: none !important; }
 body.pt-portal :is(.slop-tile, .slop-tile.big, .slop-tile.small) { background: none !important; border: 0 !important; width: auto !important; height: auto !important; min-width: 0 !important; padding: 0 2px !important; }
 
 /* Text labels instead of SVG icon buttons */
 body.pt-portal .rt-textbtn > svg { display: none !important; }
-body.pt-portal .rt-textbtn { width: auto !important; min-width: 0 !important; padding: 1px 5px !important; font: 11px "MS PGothic", "Hiragino Kaku Gothic ProN", sans-serif !important; color: #0033cc !important; background: none !important; border: 0 !important; text-decoration: underline; }
+body.pt-portal:is(#x, body) .rt-textbtn { width: auto !important; min-width: 0 !important; padding: 1px 5px !important; font: 11px "MS PGothic", "Hiragino Kaku Gothic ProN", sans-serif !important; color: #0033cc !important; background: none !important; border: 0 !important; text-decoration: underline; }
 body.pt-portal .rt-textbtn:hover { color: #e60012 !important; }
 body.pt-portal .rt-btxt { white-space: nowrap; }
 body.pt-portal :is(.conv-menu, .thinking-toggle).rt-textbtn { text-decoration: none; font-size: 9px !important; color: #666 !important; }
