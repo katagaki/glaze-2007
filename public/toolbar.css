@@ -81,4 +81,6 @@ body.pt-portal:is(#x, body) .tb-dialog .tb-actions .tb-back { margin-right: -4px
 
 .px-banner.b7 { background: linear-gradient(135deg, #0332b8, #3a8ee8 60%, #ffd400); }
 .pt-mega-slides.d { background: linear-gradient(90deg, #0332b8, #0a5ae8 55%, #ffb300); }
-@media (max-width: 640px) { .tb-bar { display: none; } }
+.tb-dock { height: 26px; }
+.tb-dock > .tb-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 2147482000; height: 26px; box-sizing: border-box; flex-wrap: nowrap; overflow: hidden; white-space: nowrap; }
+@media (max-width: 640px) { .tb-bar, .tb-dock { display: none; } }

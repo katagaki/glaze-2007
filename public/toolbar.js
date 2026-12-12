@@ -11,10 +11,10 @@
   }
 
   function mountBar() {
-    document.querySelector(".tb-bar:not(.demo)")?.remove();
+    document.querySelector(".tb-dock")?.remove();
     if (!installed()) return;
     const head = document.querySelector(".pt-head");
-    head?.insertAdjacentHTML("afterbegin", bar(false));
+    head?.insertAdjacentHTML("afterbegin", `<div class="tb-dock">${bar(false)}</div>`);
   }
 
   let overlay = null;
