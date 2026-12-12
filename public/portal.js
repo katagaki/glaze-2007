@@ -60,7 +60,7 @@
     ["video", "tv", "動画", "話題の動画"], ["lottery", "ticket", "宝くじ", "ロト6を無料で"], ["finance", "chart-candlestick", "ファイナンス", "株価・為替"],
     ["food", "utensils", "グルメ", "レストラン予約"], ["love", "heart", "婚活", "素敵な出会い"], ["manga", "book-image", "マンガ", "4コマ毎日更新"],
     ["community", "message-square-text", "コミュニティ", "みんなの掲示板"], ["blog", "pen-line", "ブログ", "公式ブログ"], ["kuji", "gift", "毎日くじ", "1日1回無料"],
-    ["points", "coins", "ポイント", "ポイント通帳"], ["coupon", "ticket", "クーポン", "お得なクーポン"], ["mypage", "user", "マイページ", "登録情報・履歴"],
+    ["points", "coins", "ポイント", "ポイント通帳"], ["coupon", "ticket", "クーポン", "お得なクーポン"], ["mypage", "user", "マイページ", "登録情報・履歴"], ["toolbar", "wrench", "ツールバー", "検索がもっと便利に"],
   ];
   const SERVICE = Object.fromEntries(SERVICES.map(([k, i, l, d]) => [k, { icon: i, label: l, desc: d }]));
 
@@ -1744,6 +1744,7 @@
   updateBadges();
 
   window.portalGo = go;
+  window.ptRoutes = R;
   window.ptData = { NEWS, NEWS_CATS, CITIES, WX, agoText, rng, dayKey, market: () => ensureFin(), cityWx: (key) => cityWx(CITIES.find((c) => c[0] === key)), tickMarket: () => { ensureFin(); tickFin(); } };
   window.portalRoute = (label) => FOOTER_ROUTES[label];
   window.portalSearchTab = (label) => SEARCH_TABS[label];

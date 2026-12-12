@@ -1,0 +1,84 @@
+:root { --w2k-win: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'%3E%3Cpath fill='%23d4d0c8' d='M0 0h6v1H1v5H0z'/%3E%3Cpath fill='%23404040' d='M5 0h1v6H0V5h5z'/%3E%3Cpath fill='%23fff' d='M1 1h4v1H2v3H1z'/%3E%3Cpath fill='%23808080' d='M4 1h1v4H1V4h3z'/%3E%3C/svg%3E"); --w2k-btn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M0 0h6v1H1v5H0z'/%3E%3Cpath fill='%23404040' d='M5 0h1v6H0V5h5z'/%3E%3Cpath fill='%23d4d0c8' d='M1 1h4v1H2v3H1z'/%3E%3Cpath fill='%23808080' d='M4 1h1v4H1V4h3z'/%3E%3C/svg%3E"); --w2k-in: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'%3E%3Cpath fill='%23808080' d='M0 0h6v1H1v5H0z'/%3E%3Cpath fill='%23fff' d='M5 0h1v6H0V5h5z'/%3E%3Cpath fill='%23404040' d='M1 1h4v1H2v3H1z'/%3E%3Cpath fill='%23d4d0c8' d='M4 1h1v4H1V4h3z'/%3E%3C/svg%3E"); --w2k-etch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'%3E%3Cpath fill='%23808080' d='M0 0h6v1H1v5H0z'/%3E%3Cpath fill='%23fff' d='M5 0h1v6H0V5h5z'/%3E%3Cpath fill='%23fff' d='M1 1h4v1H2v3H1z'/%3E%3Cpath fill='%23808080' d='M4 1h1v4H1V4h3z'/%3E%3C/svg%3E"); }
+.tb-overlay { position: fixed; inset: 0; z-index: 2147483000; display: grid; place-items: center; background: rgba(0, 0, 0, 0.45); font: 12px "MS UI Gothic", Tahoma, "Hiragino Kaku Gothic ProN", sans-serif; }
+.tb-dialog { display: flex; flex-direction: column; width: min(600px, 96vw); max-height: 96vh; padding: 2px; color: #000; background: #d4d0c8; border: 2px solid; border-image: var(--w2k-win) 2; filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.4)); }
+.tb-title { display: flex; align-items: center; gap: 2px; height: 18px; padding: 0 2px 0 3px; color: #fff; font: bold 11px Tahoma, "MS UI Gothic", "Hiragino Kaku Gothic ProN", sans-serif; background: linear-gradient(90deg, #0a246a, #a6caf0); }
+.tb-title span { display: flex; align-items: center; gap: 4px; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; }
+.tb-title img { width: 16px; height: 16px; }
+.tb-title .tb-tbtn, .tb-close { display: grid; place-items: center; width: 16px; height: 14px; padding: 0; color: #000; font: bold 11px/1 Tahoma, sans-serif; font-style: normal; background: #d4d0c8; border: 2px solid; border-image: var(--w2k-btn) 2; cursor: default; }
+.tb-close { margin-left: 2px; }
+.tb-close:disabled { color: #808080; text-shadow: 1px 1px #fff; }
+.tb-wiz { display: flex; flex: 1; min-height: 0; background: #fff; border-bottom: 1px solid #808080; margin: 2px 0 0; }
+.tb-dialog .tb-actions { border-top: 1px solid #fff; }
+.tb-side { flex: 0 0 132px; display: flex; flex-direction: column; align-items: center; padding: 22px 0 0; color: #fff; background: linear-gradient(#0a246a, #3a6ea5 60%, #a6caf0); }
+.tb-side img { width: 72px; height: 72px; filter: drop-shadow(2px 3px 0 rgba(0, 0, 0, 0.35)); }
+.tb-side b { margin-top: 8px; font: italic bold 22px Arial, sans-serif; text-shadow: 2px 2px 0 #0a246a; }
+.tb-side small { font: 11px Tahoma, sans-serif; opacity: 0.85; }
+.tb-dialog .tb-body { flex: 1; min-width: 0; overflow: auto; padding: 8px 14px 6px; }
+.tb-pr { margin: 0; font-size: 10px; color: #808080; text-align: right; }
+.tb-dialog h2 { margin: 0 0 6px; font: bold 15px "MS UI Gothic", Tahoma, "Hiragino Kaku Gothic ProN", sans-serif; color: #000; }
+.tb-lead { margin: 0 0 8px; font-size: 12px; }
+.tb-lead em { color: #e60012; font-style: normal; font-weight: bold; }
+.tb-h { margin: 2px 0 10px; font-size: 21px; line-height: 1.35; text-align: center; color: #222; }
+.tb-brand { color: #e60012; font-weight: bold; }
+
+.tb-preview { margin: 0 auto 10px; max-width: 560px; padding: 2px; background: #d4d0c8; border: 2px solid; border-image: var(--w2k-win) 2; }
+.tb-win { display: flex; align-items: center; gap: 4px; height: 16px; padding: 0 4px; color: #fff; font: bold 11px Tahoma, "MS UI Gothic", sans-serif; background: linear-gradient(90deg, #0a246a, #a6caf0); }
+.tb-win span { order: -1; flex: 1; }
+.tb-win i { width: 14px; height: 12px; background: #d4d0c8; border: 2px solid; border-image: var(--w2k-btn) 2; }
+.tb-menu { padding: 2px 4px; font-size: 11px; color: #000; background: #d4d0c8; border-bottom: 1px solid #808080; box-shadow: 0 1px #fff; }
+.tb-page { height: 34px; background: #fff; border: 2px solid; border-image: var(--w2k-in) 2; }
+.tb-dialog .tb-page { height: 18px; }
+
+.tb-bar { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; padding: 2px 6px; font: 12px "MS PGothic", "Hiragino Kaku Gothic ProN", sans-serif; color: #000; background: #d4d0c8; border-top: 1px solid #fff; border-bottom: 1px solid #808080; }
+.tb-bar .tb-logo { display: flex; align-items: center; gap: 3px; margin-right: 4px; color: #e60012; font: italic bold 14px Arial, sans-serif; }
+.tb-bar .tb-logo img { width: 18px; height: 18px; }
+.tb-search { display: flex; align-items: center; margin: 0 6px 0 0; }
+body.pt-portal:is(#x, body) .tb-search input { width: 180px; height: 20px !important; padding: 1px 4px !important; font-size: 12px !important; background: #fff !important; border: 2px solid !important; border-image: var(--w2k-in) 2 !important; }
+.tb-search button, .tb-bar > a { white-space: nowrap; display: inline-flex; align-items: center; gap: 3px; padding: 1px 6px; height: 20px; color: #000 !important; text-decoration: none !important; background: none; border: 1px solid transparent; font: 12px "MS PGothic", "Hiragino Kaku Gothic ProN", sans-serif; cursor: pointer; }
+.tb-search button { margin-left: 2px; background: #d4d0c8; border: 2px solid; border-image: var(--w2k-btn) 2; }
+.tb-bar > a:hover { border-color: #fff #808080 #808080 #fff; }
+.tb-bar > a:active { border-color: #808080 #fff #fff #808080; }
+.tb-search button:active { border-image: var(--w2k-in) 2; }
+.tb-bar .slop-ic { width: 16px; height: 16px; }
+.tb-bar .tb-x { margin-left: auto; padding: 0 5px; font: bold 12px sans-serif; color: #666; background: none; border: 0; cursor: pointer; }
+.tb-bar.demo { pointer-events: none; flex-wrap: nowrap; overflow: hidden; }
+body.pt-portal:is(#x, body) .tb-bar.demo .tb-search input { width: 110px; }
+
+.tb-feats { list-style: none; margin: 0 auto 10px; padding: 0; max-width: 460px; display: grid; gap: 4px; font-size: 13px; }
+.tb-feats li { display: flex; align-items: center; gap: 6px; }
+.tb-feats .slop-ic { width: 20px; height: 20px; }
+.tb-feats em { color: #e60012; font-style: normal; font-weight: bold; }
+.tb-dialog .tb-feats { margin: 0 0 8px; gap: 2px; font-size: 12px; }
+.tb-dialog .tb-feats .slop-ic { width: 16px; height: 16px; }
+.tb-opts { display: grid; gap: 2px; margin: 0 0 8px; padding: 2px 8px 6px; font-size: 12px; border: 2px solid; border-image: var(--w2k-etch) 2; }
+.tb-opts legend { padding: 0 3px; }
+.tb-opts label { display: flex; align-items: center; gap: 5px; }
+body.pt-portal:is(#x, body) .tb-opts input[type="checkbox"] { appearance: none !important; flex: none; width: 13px; height: 13px; margin: 0; padding: 0; background: #fff center / 7px no-repeat; border: 2px solid; border-image: var(--w2k-in) 2; }
+body.pt-portal:is(#x, body) .tb-opts input[type="checkbox"]:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7'%3E%3Cpath d='M0 2v3l2 2 5-5V-1L2 4z'/%3E%3C/svg%3E"); }
+.tb-progress { margin: 0 auto 10px; max-width: 460px; font-size: 11px; }
+.tb-progress div { height: 18px; padding: 2px; background: #fff; border: 2px solid; border-image: var(--w2k-in) 2; }
+.tb-progress i { display: block; width: 0; height: 100%; background: repeating-linear-gradient(90deg, #0a246a 0 8px, transparent 8px 10px); }
+.tb-dialog .tb-progress { margin: 0 0 8px; max-width: none; }
+.tb-dialog .tb-progress span { display: block; margin-bottom: 3px; }
+.tb-actions { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.tb-install { padding: 10px 28px; color: #fff; font: bold 18px "MS PGothic", "Hiragino Kaku Gothic ProN", sans-serif; background: linear-gradient(#ff5a3c, #e60012 55%, #b8000e); border: 2px outset #ff8a7a; cursor: pointer; animation: tb-blink 1s steps(1) infinite; }
+.tb-install:disabled { animation: none; opacity: 0.7; cursor: progress; }
+@keyframes tb-blink { 50% { border-color: #ffd400; color: #ffd400; } }
+.tb-dialog .tb-actions { flex-direction: row; justify-content: flex-end; gap: 6px; padding: 8px 6px 5px; }
+body.pt-portal:is(#x, body) .tb-dialog .tb-actions button { min-width: 75px; height: 23px; padding: 0 8px; color: #000; font: 12px "MS UI Gothic", Tahoma, "Hiragino Kaku Gothic ProN", sans-serif; text-decoration: none; white-space: nowrap; background: #d4d0c8; border: 2px solid; border-image: var(--w2k-btn) 2; animation: none; opacity: 1; cursor: default; }
+body.pt-portal:is(#x, body) .tb-dialog .tb-actions button:active:not(:disabled) { border-image: var(--w2k-in) 2; padding: 1px 7px 0 9px; }
+body.pt-portal:is(#x, body) .tb-dialog .tb-actions button:disabled { color: #808080; text-shadow: 1px 1px #fff; }
+body.pt-portal:is(#x, body) .tb-dialog .tb-actions .tb-install { outline: 1px solid #000; outline-offset: 0; font-weight: bold; }
+body.pt-portal:is(#x, body) .tb-dialog .tb-actions .tb-back { margin-right: -4px; }
+.tb-later { padding: 0; color: #888; font: 11px "MS PGothic", "Hiragino Kaku Gothic ProN", sans-serif; text-decoration: underline; background: none; border: 0; cursor: pointer; }
+.tb-later:disabled { text-decoration: none; cursor: default; }
+.tb-uninstall { font-size: 10px; color: #999 !important; }
+.tb-fine { margin: 10px 0 0; font-size: 9px; color: #999; line-height: 1.4; }
+.tb-spec { margin: 12px auto 0; border-collapse: collapse; font-size: 12px; }
+.tb-spec th, .tb-spec td { padding: 3px 8px; border: 1px solid #ccc; text-align: left; }
+.tb-spec th { background: #f0f0f0; font-weight: normal; }
+.tb-page-box { padding: 14px; }
+
+.px-banner.b7 { background: linear-gradient(135deg, #0332b8, #3a8ee8 60%, #ffd400); }
+.pt-mega-slides.d { background: linear-gradient(90deg, #0332b8, #0a5ae8 55%, #ffb300); }
+@media (max-width: 640px) { .tb-bar { display: none; } }

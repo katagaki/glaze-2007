@@ -66,6 +66,7 @@
   const MEGA = [
     { cls: "a", html: `<b class="pt-big">年末大感謝祭</b><span>ポイント<em>最大50倍</em>キャンペーン開催中!!</span><button type="button" data-pt="entry" data-id="a">今すぐエントリー ▶</button>` },
     { cls: "b", html: `<b class="pt-big">12.12 超感謝セール</b><span>全品 <em>¥1</em> から · タイムセール · 送料無料</span><button type="button" data-pt="entry" data-id="b">今すぐ購入 ▶</button>` },
+    { cls: "d", html: `<b class="pt-big">Glaze!ツールバー</b><span>ブラウザに入れるだけで<em>検索が速くなる</em>！完全無料</span><button type="button" data-tb="page">無料ダウンロード ▶</button>` },
     { cls: "c", html: `<b class="pt-big">Glazeカード</b><span>新規入会＆ご利用で <em>10,000pt</em> プレゼント！年会費永年無料</span><button type="button" data-pt="entry" data-id="c">詳しくはこちら ▶</button>` },
   ];
   const slides = $(".pt-mega-slides", head);
