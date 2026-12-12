@@ -18,7 +18,7 @@
     $("#send").click();
   }
 
-  const ringLogo = `<svg viewBox="0 0 120 120" width="54" height="54" aria-hidden="true"><defs><linearGradient id="adg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb000"/><stop offset=".5" stop-color="#ff5a00"/><stop offset="1" stop-color="#e60012"/></linearGradient></defs><circle cx="60" cy="64" r="30" fill="none" stroke="url(#adg)" stroke-width="29"/><path d="M33 49c6-12 20-18 33-16" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".85"/><path d="M98 8l3.6 9.4L111 21l-9.4 3.6L98 34l-3.6-9.4L85 21l9.4-3.6z" fill="#ffe600" stroke="#e60012" stroke-width="2"/></svg>`;
+  const ringLogo = `<img src="/oldicons/glaze.svg" width="54" height="54" alt="">`;
 
   /* Header */
   const NAV = [

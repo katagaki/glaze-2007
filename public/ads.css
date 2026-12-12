@@ -446,7 +446,7 @@ body.pt-portal .main > .slop-notifs ul { margin: 2px 0 !important; }
 body.pt-portal .main > .slop-notifs li { padding: 2px 4px !important; margin: 0 !important; border: 0 !important; border-bottom: 1px dotted #bcd !important; background: none !important; font-size: 12px; }
 body.pt-portal .main > .slop-notifs li:first-child { background: #fff !important; }
 body.pt-portal .glaze-brand span { font-size: 18px !important; }
-body.pt-portal .glaze-brand svg { width: 22px; height: 22px; }
+body.pt-portal .glaze-brand :is(svg, img) { width: 22px; height: 22px; filter: none; }
 body.pt-portal .slop-seg { flex-wrap: nowrap !important; }
 body.pt-portal .slop-seg button { white-space: nowrap; padding: 2px 4px !important; font-size: 11px !important; flex: 1 1 auto; }
 
@@ -513,4 +513,4 @@ body.pt-portal .app .slop-rightbar { display: flex !important; }
 
 body.pt-portal *, body.pt-portal *::before, body.pt-portal *::after { transition: none !important; }
 body.pt-portal :is(.conv-item, #new-chat, .upgrade-card button, .send-btn, .slop-card, .slop-chip, .slop-feedback button, .slop-avatar-picker button, .slop-persona, .slop-accent, .suggestion, .pp-kuji button, .glaze-brand svg):hover,
-body.pt-portal .glaze-brand:hover svg { transform: none !important; filter: none !important; }
+body.pt-portal .glaze-brand:hover :is(svg, img) { transform: none !important; filter: none !important; }

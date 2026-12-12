@@ -1512,6 +1512,6 @@ body.slop-no-floaters .slop-floaters, body.slop-no-floaters .slop-floater { disp
 /* ===== Glaze brand ===== */
 .sidebar-top { align-items: center; gap: 6px; }
 .glaze-brand { display: inline-flex; align-items: center; gap: 6px; margin-right: auto; padding: 2px 4px; border-radius: 10px; color: inherit; text-decoration: none; }
-.glaze-brand svg { flex: none; filter: drop-shadow(0 2px 8px rgba(217, 70, 239, 0.45)); }
+.glaze-brand :is(svg, img) { flex: none; filter: drop-shadow(0 2px 8px rgba(217, 70, 239, 0.45)); }
 .glaze-brand span { font: 800 22px/1 var(--font-display); letter-spacing: -0.05em; background: var(--slop-gradient-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.glaze-brand:hover svg { transform: rotate(-12deg); transition: transform 0.2s; }
+.glaze-brand:hover :is(svg, img) { transform: rotate(-12deg); transition: transform 0.2s; }
