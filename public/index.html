@@ -13,8 +13,9 @@
   <link rel="stylesheet" href="/portal.css">
   <link rel="stylesheet" href="/extras.css">
   <link rel="stylesheet" href="/wap.css">
+  <style>body:not(.pt-ready) { visibility: hidden; }</style>
 </head>
-<body>
+<body class="pt-portal">
   <div class="app" id="app">
     <aside class="sidebar" id="sidebar" aria-label="Conversations">
       <div class="sidebar-top">
@@ -101,5 +102,6 @@
   <script src="/extras.js"></script>
   <script src="/wap.js"></script>
   <script src="/ja.js"></script>
+  <script>document.body.classList.add("pt-ready");</script>
 </body>
 </html>
