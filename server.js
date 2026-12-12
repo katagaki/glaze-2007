@@ -23,6 +23,7 @@ const STATIC_FILES = {
   "/ads.css": ["public/ads.css", "text/css; charset=utf-8"],
   "/ads.js": ["public/ads.js", "text/javascript; charset=utf-8"],
   "/ja.js": ["public/ja.js", "text/javascript; charset=utf-8"],
+  "/art.js": ["public/art.js", "text/javascript; charset=utf-8"],
   "/portal.js": ["public/portal.js", "text/javascript; charset=utf-8"],
   "/portal.css": ["public/portal.css", "text/css; charset=utf-8"],
   "/extras.js": ["public/extras.js", "text/javascript; charset=utf-8"],

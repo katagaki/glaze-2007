@@ -93,7 +93,7 @@
       <section class="pt-box"><h3>${ic("calendar")}今日は何の日？ <small>${now.getMonth() + 1}月${now.getDate()}日</small></h3><p class="px-day"><b>${today}</b><br>${now.getFullYear()}年もあと <em>${Math.ceil((new Date(now.getFullYear() + 1, 0, 1) - now) / 86400000)}</em> 日。年末ジャンボの販売は <a href="#" data-xr="lottery">こちら</a>。</p></section>
       ${sponsorBox(0, 3)}
     </div>
-    <section class="pt-box px-recos"><h3>${ic("shopping-bag")}あなたへのおすすめ <small>PR · 閲覧履歴に基づく（ような気がする）</small></h3><div class="px-prod">${PRODUCTS.map(([i, n, p, id]) => `<a href="#" data-xr="shop/item/${id}">${ic(i)}<span>${n}</span><b>${p}</b><em>送料無料</em></a>`).join("")}</div></section>
+    <section class="pt-box px-recos"><h3>${ic("shopping-bag")}あなたへのおすすめ <small>PR · 閲覧履歴に基づく（ような気がする）</small></h3><div class="px-prod">${PRODUCTS.map(([i, n, p, id]) => `<a href="#" data-xr="shop/item/${id}">${window.ptArt?.product(i, `item${id}`, n) || ic(i)}<span>${n}</span><b>${p}</b><em>送料無料</em></a>`).join("")}</div></section>
     ${textAds(4, 5)}`;
   ($(".composer-wrap", main) ?? main.lastElementChild).after(dash);
 
@@ -209,7 +209,7 @@
 
   /* Pre-footer band */
   const foot = $(".pt-foot");
-  if (foot) foot.before(make("section", "px-prefoot", `<div class="px-prefoot-in"><h4>このページを見た人はこんなページも見ています <small>PR</small></h4><div class="px-prod">${PRODUCTS.map(([i, n, p, id]) => `<a href="#" data-xr="shop/item/${id}">${ic(i)}<span>${n}</span><b>${p}</b></a>`).join("")}</div>${textAds(6, 3)}</div>`));
+  if (foot) foot.before(make("section", "px-prefoot", `<div class="px-prefoot-in"><h4>このページを見た人はこんなページも見ています <small>PR</small></h4><div class="px-prod">${PRODUCTS.map(([i, n, p, id]) => `<a href="#" data-xr="shop/item/${id}">${window.ptArt?.product(i, `item${id}`, n) || ic(i)}<span>${n}</span><b>${p}</b></a>`).join("")}</div>${textAds(6, 3)}</div>`));
 
   document.addEventListener("click", (e) => {
     const a = e.target.closest("[data-xr], [data-xa]");

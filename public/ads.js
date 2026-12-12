@@ -148,7 +148,7 @@
       <span class="pt-pr">PR</span>
       <div class="pt-sky-top">${ic("shopping-bag")}<b>【公式】Glazeモール</b><small>Glaze 公式旗艦店</small></div>
       <div class="pt-sky-deal"><em>タイムセール</em><b>¥1</b><s>¥9,999</s><span>残り <i class="pt-stock">37</i> 点！</span></div>
-      <div class="pt-sky-grid">${[["donut", "ドーナツ福袋", "¥1,080"], ["coffee", "コーヒー定期便", "¥0"], ["gem", "開運パワーストーン", "¥29,800"], ["gift", "謎のギフト箱", "¥???"]].map(([i, n, p], k) => `<a href="#" data-pt="product" data-id="${[0, 1, 2, 3][k]}">${ic(i)}<span>${n}</span><b>${p}</b></a>`).join("")}</div>
+      <div class="pt-sky-grid">${[["donut", "ドーナツ福袋", "¥1,080"], ["coffee", "コーヒー定期便", "¥0"], ["gem", "開運パワーストーン", "¥29,800"], ["gift", "謎のギフト箱", "¥???"]].map(([i, n, p], k) => `<a href="#" data-pt="product" data-id="${[0, 1, 2, 3][k]}">${window.ptArt?.product(i, `item${k}`, n) || ic(i)}<span>${n}</span><b>${p}</b></a>`).join("")}</div>
       <button type="button" data-pt="shop">今すぐ購入</button>`;
     rightbar.prepend(sky);
     const stock = $(".pt-stock", sky);

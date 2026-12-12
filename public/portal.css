@@ -352,3 +352,11 @@ th.sat { color: #0050c8; }
   .pp-product, .pp-lead, .pp-loto, .pp-two { grid-template-columns: 1fr; }
   .pp-sitemap, .pp-wx-map { grid-template-columns: repeat(2, 1fr); }
 }
+.pp-hasart { background: #fff; }
+.pp-hasart > img.pp-art, .pp-player-art > img.pp-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.pp-vthumb.pp-hasart > span { z-index: 1; }
+.pp-player-art { position: absolute; inset: 0; opacity: 0.55; pointer-events: none; }
+.pp-player > :not(.pp-player-art) { z-index: 1; }
+img.pp-art { user-select: none; }
+.px-prod img.pp-art { width: 64px; height: 64px; border: 1px solid #eee; }
+.pt-sky-grid img.pp-art { width: 60px; height: 60px; }

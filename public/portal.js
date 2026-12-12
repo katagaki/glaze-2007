@@ -29,6 +29,10 @@
     const hue = Math.floor(r() * 360);
     return `<div class="pp-thumb ${cls}" style="--h:${hue}">${iconName ? ic(iconName) : ""}${label ? `<span>${label}</span>` : ""}</div>`;
   };
+  const pthumb = (seed, icon, cls = "", name = "", lot = false) => {
+    const art = window.ptArt?.product(icon, seed, name, lot);
+    return art ? `<div class="pp-thumb pp-hasart ${cls}">${art}</div>` : thumb(seed, icon, "", cls);
+  };
   const stamp = () => new Date().toLocaleString("ja-JP", { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
   const serial = (p) => `${p}-${Date.now().toString(36).toUpperCase().slice(-6)}`;
   const notice = (html, kind) => window.portalNotice?.(html, kind);
@@ -380,7 +384,7 @@
   const cart = () => store.get("ptCart", []);
   const cartCount = () => cart().reduce((s, c) => s + c.qty, 0);
   const priceLabel = (it) => it.label ?? yen(it.price);
-  const itemCard = (it) => `<a href="#" class="pp-item" data-go="shop/item/${it.id}">${thumb(`item${it.id}`, it.icon)}<span>${esc(it.name)}</span><b>${priceLabel(it)}</b><small>${stars(it.rating)} (${num(it.reviews)})</small><em>${Math.max(1, Math.round(it.price / 100))}pt</em></a>`;
+  const itemCard = (it) => `<a href="#" class="pp-item" data-go="shop/item/${it.id}">${pthumb(`item${it.id}`, it.icon, "", it.name)}<span>${esc(it.name)}</span><b>${priceLabel(it)}</b><small>${stars(it.rating)} (${num(it.reviews)})</small><em>${Math.max(1, Math.round(it.price / 100))}pt</em></a>`;
   R.shop = ([mode, arg]) => {
     if (mode === "item") {
       const it = ITEMS[Number(arg)] ?? ITEMS[0];
@@ -388,7 +392,7 @@
       const reviews = ["思っていたよりキラキラしていました。", "届くのを楽しみにしています（まだ届きません）。", "家族にも好評です。", "値段相応です。", "リピートします！", "説明どおりでした。"].sort(() => r() - 0.5).slice(0, 3);
       return {
         title: it.name, crumbs: [["ショッピング", "shop"], [it.cat, `shop/c/${it.cat}`]], menu: "shop",
-        main: `<div class="pp-product">${thumb(`item${it.id}`, it.icon, "", "square")}<div>
+        main: `<div class="pp-product">${pthumb(`item${it.id}`, it.icon, "square", it.name)}<div>
           <p class="pp-meta">${esc(it.shop)} ${stars(it.rating)} <a href="#reviews">${num(it.reviews)}件のレビュー</a></p>
           <p class="pp-price">${priceLabel(it)} <small>税込・送料無料</small></p><p class="pp-pts">${ic("coins")}獲得予定 <b>${Math.max(1, Math.round(it.price / 100))}pt</b>（最大50倍で ${Math.max(1, Math.round(it.price / 2))}pt）</p>
           ${table([["在庫", '<span class="pp-hot">残りわずか</span>'], ["配送", "全国送料無料（発送日未定）"], ["カテゴリ", it.cat]])}
@@ -482,7 +486,7 @@
       const lot = LOTS[Number(id)];
       return {
         title: lot.name, crumbs: [["オークション", "auction"]], menu: "auction",
-        main: `<div class="pp-product">${thumb(`lot${lot.id}`, lot.icon, "", "square")}<div data-lot>
+        main: `<div class="pp-product">${pthumb(`lot${lot.id}`, lot.icon, "square", lot.name, true)}<div data-lot>
           </div></div>
           ${box("商品説明", `<p>出品者：${lot.seller}（評価 ${stars(4)}）</p><p>中古品です。ノークレーム・ノーリターンでお願いします。写真はイメージです。終了後は自動で再出品されます。</p>`)}`,
         mount(root) {
@@ -521,7 +525,7 @@
     }
     return {
       title: "オークション", menu: "auction", sub: "1円から出品中 · 終了間近の商品をチェック",
-      main: `<table class="pp-table pp-lots"><tr><th></th><th>商品名</th><th>現在価格</th><th>入札</th><th>残り時間</th></tr>${LOTS.map((lot) => `<tr><td>${thumb(`lot${lot.id}`, lot.icon, "", "mini")}</td><td><a href="#" data-go="auction/${lot.id}">${esc(lot.name)}</a>${store.get("ptBids", {})[lot.id] ? ' <span class="pp-tag">入札中</span>' : ""}</td><td class="pp-price" data-price="${lot.id}"></td><td data-count="${lot.id}"></td><td data-left="${lot.id}"></td></tr>`).join("")}</table>`,
+      main: `<table class="pp-table pp-lots"><tr><th></th><th>商品名</th><th>現在価格</th><th>入札</th><th>残り時間</th></tr>${LOTS.map((lot) => `<tr><td>${pthumb(`lot${lot.id}`, lot.icon, "mini", lot.name, true)}</td><td><a href="#" data-go="auction/${lot.id}">${esc(lot.name)}</a>${store.get("ptBids", {})[lot.id] ? ' <span class="pp-tag">入札中</span>' : ""}</td><td class="pp-price" data-price="${lot.id}"></td><td data-count="${lot.id}"></td><td data-left="${lot.id}"></td></tr>`).join("")}</table>`,
       mount(root) {
         const draw = () => { for (const lot of LOTS) { const s = lotState(lot); $(`[data-price="${lot.id}"]`, root).textContent = yen(s.price); $(`[data-count="${lot.id}"]`, root).textContent = `${s.count}件`; const left = $(`[data-left="${lot.id}"]`, root); left.textContent = clockText(s.left); left.classList.toggle("pp-hot", s.left < 3600000); } };
         draw();
@@ -744,7 +748,7 @@
   };
 
   /* Video */
-  const vthumb = (v, cls = "") => `<div class="pp-vthumb ${cls}" style="--h:${Math.floor(rng(`v${v.id}`)() * 360)}">${ic("play")}<span>${v.dur}</span></div>`;
+  const vthumb = (v, cls = "") => window.ptArt ? `<div class="pp-vthumb pp-hasart ${cls}">${window.ptArt.video(v)}<span>${v.dur}</span></div>` : `<div class="pp-vthumb ${cls}" style="--h:${Math.floor(rng(`v${v.id}`)() * 360)}">${ic("play")}<span>${v.dur}</span></div>`;
   R.video = ([mode, arg]) => {
     if (mode === "w") {
       const v = VIDEOS[Number(arg)] ?? VIDEOS[0];
@@ -753,7 +757,7 @@
       const comments = store.get("ptComments", {})[`v${v.id}`] ?? [];
       return {
         title: v.title, crumbs: [["動画", "video"], [v.cat, `video/c/${v.cat}`]], menu: "video", wide: false,
-        main: `<div class="pp-player" style="--h:${Math.floor(rng(`v${v.id}`)() * 360)}"><button type="button" data-play>${ic("play")}</button><div class="pp-bar"><i data-progress></i></div><span data-time>0:00 / ${v.dur}</span></div>
+        main: `<div class="pp-player" style="--h:${Math.floor(rng(`v${v.id}`)() * 360)}">${window.ptArt ? `<div class="pp-player-art">${window.ptArt.video(v)}</div>` : ""}<button type="button" data-play>${ic("play")}</button><div class="pp-bar"><i data-progress></i></div><span data-time>0:00 / ${v.dur}</span></div>
           <h2 class="pp-vtitle">${esc(v.title)}</h2>
           <div class="pp-vmeta"><span>${num(v.views)}回視聴 · ${v.days}日前</span><button type="button" class="pp-btn" data-like>${ic("thumbs-up")}<b>${num(v.likes + (liked ? 1 : 0))}</b></button><button type="button" class="pp-btn" data-share>${ic("share-2")}共有</button></div>
           <div class="pp-channel">${thumb(v.ch, "user", "", "avatar")}<b>${esc(v.ch)}</b><button type="button" class="pp-btn ${subs ? "" : "red"}" data-sub>${subs ? "登録済み" : "チャンネル登録"}</button></div>
@@ -1304,7 +1308,7 @@
     const label = Object.keys(SEARCH_TABS).find((k) => SEARCH_TABS[k] === tab) ?? "画像";
     const head = `<nav class="pp-tabs">${Object.entries(SEARCH_TABS).map(([l, k]) => `<a href="#" data-go="search/${k}/${encodeURIComponent(q)}" class="${k === tab ? "on" : ""}">${l}</a>`).join("")}<a href="#" data-ask="${esc(q)}" class="pp-tab-right">${ic("sparkles")}ウェブ（AIに聞く）</a></nav>`;
     let body = "";
-    if (tab === "image") body = `<div class="pp-imgs">${Array.from({ length: 18 }, (_, i) => `<figure>${thumb(`${q}${i}`, ["image", "camera", "sparkles", "donut", "star", "heart"][i % 6])}<figcaption>${esc(q)} の画像 ${i + 1}</figcaption></figure>`).join("")}</div>`;
+    if (tab === "image") body = `<div class="pp-imgs">${Array.from({ length: 18 }, (_, i) => `<figure>${window.ptArt ? `<div class="pp-thumb pp-hasart">${window.ptArt.photo(`${q}${i}`, `${q} の画像 ${i + 1}`)}</div>` : thumb(`${q}${i}`, ["image", "camera", "sparkles", "donut", "star", "heart"][i % 6])}<figcaption>${esc(q)} の画像 ${i + 1}</figcaption></figure>`).join("")}</div>`;
     if (tab === "video") body = `<div class="pp-vgrid">${(VIDEOS.filter((v) => v.title.includes(q)).length ? VIDEOS.filter((v) => v.title.includes(q)) : VIDEOS.slice(0, 6)).map(vcard).join("")}</div>`;
     if (tab === "qa") body = ["とは？", "のおすすめを教えてください", "について詳しい人いますか？", "で失敗した経験ある人"].map((s, i) => `<div class="pp-qa"><b>Q. ${esc(q)}${s}</b><small>${i + 1}時間前 · 回答 ${i + 2}件</small><p><span class="pp-tag">ベストアンサー</span>${["人によると思います。", "ドーナツを食べながら考えるのがおすすめです。", "私も知りたいです。", "AIに聞いたら教えてくれましたよ。"][i]}</p></div>`).join("") + `<div class="pp-actions"><button type="button" class="pp-btn red" data-ask="${esc(q)}">${ic("sparkles")}AIに質問する</button></div>`;
     if (tab === "shop") return { ...R.shop(["q", q]), title: `「${q}」の検索結果（ショッピング）`, crumbs: [["検索", `search/image/${encodeURIComponent(q)}`]], main: head + R.shop(["q", q]).main };
