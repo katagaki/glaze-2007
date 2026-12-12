@@ -377,6 +377,33 @@ th.sat { color: #0050c8; }
 .pp-pin { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -100%); display: grid; justify-items: center; }
 .pp-pin .slop-ic { width: 34px; height: 34px; color: #e60012; margin: 0; }
 .pp-pin b { background: #fff; border: 1px solid #e60012; padding: 0 6px; font-size: 12px; }
+.pp-mapform { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 8px; margin-bottom: 4px; background: linear-gradient(#fff, #eef3fa); border: 1px solid #b8c8de; font-size: 12px; }
+.pp-mapform b { color: #1c5cc4; min-width: 64px; }
+.pp-mapform input:not([type]) { flex: 1; min-width: 120px; padding: 3px 5px; }
+.pp-mapform label { display: inline-flex; align-items: center; gap: 2px; }
+.pp-mapwrap { position: relative; border: 1px solid #7f9db9; background: #f4f1e8; overflow: hidden; }
+.pp-mapview { cursor: grab; touch-action: none; user-select: none; }
+.pp-mapview.dragging { cursor: grabbing; }
+.pp-mapsvg { display: block; width: 100%; height: auto; stroke: none; stroke-width: 1; fill: #000; }
+.pp-mappad { position: absolute; left: 8px; top: 8px; display: grid; grid-template-columns: repeat(3, 20px); gap: 1px; padding: 3px; background: rgba(255, 255, 255, 0.85); border: 1px solid #889; }
+.pp-mappad button, .pp-mapzoom button, .pp-mapmode button { padding: 0; height: 20px; border: 1px outset #ddd; background: linear-gradient(#fff, #d8dde8); font: bold 11px sans-serif; color: #1c3a6a; cursor: pointer; }
+.pp-mappad button:active, .pp-mapzoom button:active, .pp-mapmode button:active { border-style: inset; }
+.pp-mapzoom { position: absolute; left: 24px; top: 82px; display: grid; justify-items: center; gap: 1px; padding: 3px; background: rgba(255, 255, 255, 0.85); border: 1px solid #889; width: 30px; }
+.pp-mapzoom small { font-size: 9px; color: #333; }
+.pp-mapzoom button { width: 22px; }
+.pp-mapzoom button.rung { height: 9px; width: 16px; background: #c8d0dc; }
+.pp-mapzoom button.rung.on { background: #e60012; border-color: #900; }
+.pp-mapmode { position: absolute; right: 8px; top: 8px; display: flex; }
+.pp-mapmode button { height: 22px; padding: 0 8px; }
+.pp-mapmode button.on { background: linear-gradient(#ffd27a, #ff9a00); color: #000; }
+.pp-maplinks { font-size: 11px; padding: 4px 2px; color: #666; }
+.pp-maplinks .slop-ic { width: 12px; height: 12px; vertical-align: -2px; margin-right: 2px; }
+.pp-mapblog textarea { width: 100%; font: 11px monospace; }
+.pp-mapblog p { font-size: 11px; margin: 2px 0; }
+.pp-mapaddr { font-size: 13px; font-weight: bold; }
+.pp-mapnote { font-size: 11px; color: #666; }
+.pp-mapsym { display: inline-block; width: 16px; text-align: center; font-weight: bold; margin-right: 3px; }
+.pp-best td { background: #fff8e0; }
 .pp-dict h2 { font-size: 20px; margin-bottom: 4px; }
 
 @media (max-width: 1000px) {

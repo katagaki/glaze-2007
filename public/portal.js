@@ -55,7 +55,7 @@
   /* ---------- Data ---------- */
   const SERVICES = [
     ["news", "newspaper", "ニュース", "国内・国際・エンタメ"], ["weather", "cloud-sun", "天気", "全国の天気・週間予報"], ["fortune", "sparkles", "占い", "12星座ランキング"],
-    ["shop", "shopping-cart", "ショッピング", "毎日ポイント最大50倍"], ["auction", "gavel", "オークション", "1円から出品中"], ["travel", "plane", "トラベル", "国内旅行・ホテル"],
+    ["shop", "shopping-cart", "ショッピング", "毎日ポイント最大50倍"], ["auction", "gavel", "オークション", "1円から出品中"], ["travel", "plane", "トラベル", "国内旅行・ホテル"], ["map", "map", "地図", "ルート検索・周辺情報"],
     ["jobs", "briefcase", "求人", "正社員・バイト"], ["estate", "house", "不動産", "賃貸・購入"], ["games", "gamepad-2", "ゲーム", "無料で遊べる"],
     ["video", "tv", "動画", "話題の動画"], ["lottery", "ticket", "宝くじ", "ロト6を無料で"], ["finance", "chart-candlestick", "ファイナンス", "株価・為替"],
     ["food", "utensils", "グルメ", "レストラン予約"], ["love", "heart", "婚活", "素敵な出会い"], ["manga", "book-image", "マンガ", "4コマ毎日更新"],
@@ -281,7 +281,7 @@
 
   const FOOTER_ROUTES = {
     "ニュース": "news", "天気・災害": "weather", "占い": "fortune", "ショッピング": "shop", "オークション": "auction", "トラベル": "travel", "求人": "jobs", "不動産": "estate",
-    "ゲーム": "games", "動画": "video", "マンガ": "manga", "宝くじ": "lottery", "ポイント": "points", "くじ引き": "kuji", "コミュニティ": "community", "ブログ": "blog",
+    "ゲーム": "games", "動画": "video", "マンガ": "manga", "地図": "map", "宝くじ": "lottery", "ポイント": "points", "くじ引き": "kuji", "コミュニティ": "community", "ブログ": "blog",
     "広告掲載について": "info/adinfo", "出店のご案内": "info/storeopen", "法人向けサービス": "info/biz", "アフィリエイト": "info/affiliate", "IR情報": "info/ir", "パートナー募集": "info/partner",
     "会社概要": "info/company", "お問い合わせ": "contact", "採用情報": "info/careers", "パートナー": "info/partner", "サイトマップ": "sitemap", "ご意見・ご要望": "feedback",
     "利用規約": "info/terms", "プライバシーポリシー": "info/privacy", "特定商取引法に基づく表記": "info/tokusho", "Cookieポリシー": "info/cookie", "ヘルプ・お問い合わせ": "help", "推奨環境": "info/env",
@@ -1383,6 +1383,195 @@
     if (!d) return R.notfound();
     return { title: d[0], icon: d[1], menu: "", crumbs: [["会社情報", "info/company"]], main: d[2].map(([h, body]) => box(h, body)).join("") };
   };
+  /* Map */
+  const MAP_W = 640, MAP_H = 400;
+  const MPP = [1, 2, 4, 8, 16, 32, 64];
+  const SCALE = ["1:2,500", "1:5,000", "1:10,000", "1:25,000", "1:50,000", "1:100,000", "1:250,000"];
+  const RAIL_Y = -700;
+  const STATIONS = ["キラキラ浜", "定時ヶ丘", "ポイント前", "if文寺", "シナジー", "ドーナツ台", "グレーズ本町", "ノリ坂"].map((name, i) => ({ name: `${name}駅`, x: (i - 4) * 1600 + 300, y: RAIL_Y }));
+  const AREAS = ["シナジー町", "ドーナツ台", "グレーズ本町", "ノリ坂", "if文寺町", "ポイント通", "穴町", "定時ヶ丘", "50倍台", "キラキラ浜", "お願い坂", "ジョーク台"];
+  const ROAD_NAMES = ["シナジー大通り", "ドーナツ通り", "グレーズ通り", "ノリ坂通り", "ポイント街道", "if文通り"];
+  const POI_TYPES = [["コンビニ", "store", "ﾛ", "#0a7a3a"], ["郵便局", "mail", "〒", "#e60012"], ["小学校", "school", "文", "#7a3a9a"], ["神社", "shrine", "⛩", "#b0301a"], ["病院", "hospital", "✚", "#d0101a"], ["銀行", "bank", "銀", "#1c5cc4"], ["ドーナツ屋", "donut", "◎", "#e0508c"], ["カフェ", "cafe", "☕", "#8a5021"], ["交番", "police", "〠", "#224488"]];
+  const POI_NAMES = { コンビニ: ["Glazeマート", "ノリソン", "ファミリードーナツ"], 郵便局: ["郵便局"], 小学校: ["第一小学校", "if文小学校"], 神社: ["ドーナツ神社", "シナジー稲荷"], 病院: ["グレーズ総合病院", "ノリ坂クリニック"], 銀行: ["ポイント銀行", "0pt信用金庫"], ドーナツ屋: ["ドーナツ本舗", "穴屋"], カフェ: ["喫茶 if", "コーヒー定期便 本店"], 交番: ["交番"] };
+  const PLACES = { "Glaze本社": [40, 60], ドーナツ本舗: [-320, 180], "Glaze公園": [600, -260], グレーズ総合病院: [-900, 640], "Glazeドーム": [2300, 900] };
+  const riverY = (x) => 1100 + 380 * Math.sin(x / 1500) + 140 * Math.sin(x / 430);
+  const mod = (a, n) => ((a % n) + n) % n;
+  const areaAt = (x, y) => AREAS[mod(Math.floor(x / 1000) * 7 + Math.floor(y / 1000) * 3, AREAS.length)];
+  const addressAt = (x, y) => `東京都グレーズ区${areaAt(x, y)}${mod(Math.floor(x / 250) + Math.floor(y / 250) * 2, 5) + 1}丁目${mod(Math.floor(x / 50), 20) + 1}-${mod(Math.floor(y / 30), 30) + 1}`;
+  function poiAt(bx, by) {
+    const r = rng(`poi${bx},${by}`);
+    if (r() > 0.2) return null;
+    const x = bx * 100 + 25 + r() * 50, y = by * 100 + 25 + r() * 50;
+    if (Math.abs(y - riverY(x)) < 60 || Math.abs(y - RAIL_Y) < 25) return null;
+    const [type, , sym, color] = POI_TYPES[Math.floor(r() * POI_TYPES.length)];
+    const names = POI_NAMES[type];
+    const name = type === "郵便局" || type === "交番" ? `${areaAt(x, y)}${names[0]}` : names[Math.floor(r() * names.length)] + (type === "コンビニ" || type === "銀行" || type === "ドーナツ屋" ? ` ${areaAt(x, y).replace(/町|台|通|坂|浜/g, "")}店` : "");
+    return { type, sym, color, name, x, y };
+  }
+  function nearby(x, y, n = 8) {
+    const bx = Math.floor(x / 100), by = Math.floor(y / 100), out = [];
+    for (let i = -7; i <= 7; i++) for (let j = -7; j <= 7; j++) { const p = poiAt(bx + i, by + j); if (p) out.push({ ...p, d: Math.hypot(p.x - x, p.y - y) }); }
+    for (const s of STATIONS) { const d = Math.hypot(s.x - x, s.y - y); if (d < 1500) out.push({ type: "駅", sym: "駅", color: "#333", name: s.name, x: s.x, y: s.y, d }); }
+    return out.sort((a, b) => a.d - b.d).slice(0, n);
+  }
+  function placeFor(q) {
+    q = q.trim();
+    if (PLACES[q]) return { name: q, x: PLACES[q][0], y: PLACES[q][1] };
+    const st = STATIONS.find((s) => s.name === q || s.name === `${q}駅` || s.name.replace("駅", "") === q);
+    if (st) return { name: st.name, x: st.x, y: st.y };
+    const r = rng(`place${q}`);
+    return { name: q, x: Math.round(-5200 + r() * 10400), y: Math.round(-3600 + r() * 7600) };
+  }
+  function mapSvg(st) {
+    const mpp = MPP[st.z - 1], air = st.mode === "air";
+    const X = (wx) => (wx - st.x) / mpp + MAP_W / 2, Y = (wy) => (wy - st.y) / mpp + MAP_H / 2;
+    const x0 = st.x - (MAP_W / 2) * mpp, x1 = st.x + (MAP_W / 2) * mpp, y0 = st.y - (MAP_H / 2) * mpp, y1 = st.y + (MAP_H / 2) * mpp;
+    const lines = (step) => { const xs = [], ys = []; for (let v = Math.ceil(x0 / step) * step; v <= x1; v += step) xs.push(v); for (let v = Math.ceil(y0 / step) * step; v <= y1; v += step) ys.push(v); return [xs, ys]; };
+    const f = (n) => n.toFixed(1);
+    const label = (x, y, s, size, fill = "#333", halo = "#fff", extra = "") => `<text x="${f(x)}" y="${f(y)}" font-size="${size}" fill="${fill}" stroke="${halo}" stroke-width="3" paint-order="stroke" text-anchor="middle" ${extra}>${esc(s)}</text>`;
+    let g = `<rect width="${MAP_W}" height="${MAP_H}" fill="${air ? "#3d4a32" : "#f4f1e8"}"/>`;
+    const bstep = st.z <= 2 ? 100 : 500;
+    const [bxs, bys] = lines(bstep);
+    for (const bx of [bxs[0] - bstep, ...bxs]) for (const by of [bys[0] - bstep, ...bys]) {
+      const r = rng(`blk${bstep}${bx},${by}`);
+      const inset = (st.z <= 2 ? 9 : 40) / mpp, w = bstep / mpp - inset * 2;
+      if (air) { g += `<rect x="${f(X(bx) + inset)}" y="${f(Y(by) + inset)}" width="${f(w)}" height="${f(w)}" fill="hsl(${70 + r() * 40} ${10 + r() * 20}% ${22 + r() * 30}%)"/>`; if (st.z <= 2) for (let k = 0; k < 6; k++) g += `<rect x="${f(X(bx) + inset + r() * w * 0.8)}" y="${f(Y(by) + inset + r() * w * 0.8)}" width="${f(w * (0.1 + r() * 0.2))}" height="${f(w * (0.1 + r() * 0.2))}" fill="hsl(0 0% ${55 + r() * 35}%)" opacity=".8"/>`; continue; }
+      const kind = r();
+      if (kind < 0.08) { g += `<rect x="${f(X(bx) + inset)}" y="${f(Y(by) + inset)}" width="${f(w)}" height="${f(w)}" fill="#cfe8c3" stroke="#a8d098"/>${st.z === 1 ? label(X(bx) + bstep / mpp / 2, Y(by) + bstep / mpp / 2 + 4, `${areaAt(bx, by)}公園`, 10, "#2a6a2a") : ""}`; continue; }
+      if (st.z <= 2) for (let k = 0, n = 2 + Math.floor(r() * 4); k < n; k++) { const bw = w * (0.25 + r() * 0.35), bh = w * (0.2 + r() * 0.35); g += `<rect x="${f(X(bx) + inset + r() * (w - bw))}" y="${f(Y(by) + inset + r() * (w - bh))}" width="${f(bw)}" height="${f(bh)}" fill="${kind < 0.2 ? "#f6dcc8" : "#e9e4d8"}" stroke="#cdc4b2" stroke-width=".8"/>`; }
+    }
+    const pts = []; for (let px = -10; px <= MAP_W + 10; px += 6) { const wx = st.x + (px - MAP_W / 2) * mpp; pts.push(`${px},${f(Y(riverY(wx)))}`); }
+    const rw = Math.max(60 / mpp, 5);
+    g += `<polyline points="${pts.join(" ")}" fill="none" stroke="${air ? "#2a3f4a" : "#7aaad8"}" stroke-width="${f(rw + 2)}"/><polyline points="${pts.join(" ")}" fill="none" stroke="${air ? "#3a5a6a" : "#a8d0f0"}" stroke-width="${f(rw)}"/>`;
+    const road = (step, casing, fill, wpx, min) => {
+      if (step / mpp < min) return "";
+      const [xs, ys] = lines(step);
+      const w = Math.max(wpx, 1.5);
+      return [casing, fill].map((c, i) => `<g stroke="${c}" stroke-width="${f(i ? w : w + 2)}" ${air ? 'opacity=".75"' : ""}>${xs.map((v) => `<path d="M${f(X(v))} 0 V${MAP_H}"/>`).join("")}${ys.map((v) => `<path d="M0 ${f(Y(v))} H${MAP_W}"/>`).join("")}</g>`).join("");
+    };
+    g += road(100, "#d8d2c2", "#fff", 10 / mpp + 2, 14) + road(500, "#d4a84a", "#ffe680", Math.max(24 / mpp, 3), 12) + road(2500, "#c0602a", "#f7a64a", Math.max(36 / mpp, 4), 0);
+    if (st.z >= 3 && st.z <= 5) { const [xs] = lines(500); xs.forEach((v) => { if (500 / mpp >= 40) g += label(X(v) + 4, 14 + mod(v / 500, 5) * 60, ROAD_NAMES[mod(v / 500, ROAD_NAMES.length)], 10, "#8a6a1a", "#fff", `transform="rotate(90 ${f(X(v) + 4)} ${f(14 + mod(v / 500, 5) * 60)})" text-anchor="start"`); }); }
+    if (RAIL_Y > y0 - 50 && RAIL_Y < y1 + 50) { const ry = f(Y(RAIL_Y)); g += `<path d="M0 ${ry} H${MAP_W}" stroke="#333" stroke-width="5"/><path d="M0 ${ry} H${MAP_W}" stroke="#fff" stroke-width="3" stroke-dasharray="12 12"/>`; for (const s of STATIONS) if (s.x > x0 - 400 && s.x < x1 + 400 && st.z <= 6) g += `<rect x="${f(X(s.x) - Math.max(60 / mpp, 7))}" y="${f(Y(s.y) - 5)}" width="${f(Math.max(120 / mpp, 14))}" height="10" fill="#fff" stroke="#333" stroke-width="1.5"/>${label(X(s.x), Y(s.y) - 10, s.name, st.z <= 3 ? 13 : 11, air ? "#fff" : "#222", air ? "#000" : "#fff", 'font-weight="bold"')}`; }
+    if (st.z >= 3 && st.z <= 6) { const cell = st.z <= 4 ? 1000 : 4000; const [xs, ys] = lines(cell); for (const cx of [xs[0] - cell, ...xs]) for (const cy of [ys[0] - cell, ...ys]) g += label(X(cx + cell / 2), Y(cy + cell / 2), areaAt(cx + cell / 2, cy + cell / 2) + (cell === 1000 ? `${mod(cx / 1000 + cy / 1000, 4) + 1}丁目` : ""), st.z <= 4 ? 14 : 12, air ? "#fff" : "#6a5a8a", air ? "#000" : "#fff", 'font-weight="bold" letter-spacing="2"'); }
+    if (st.z <= 2) for (let bx = Math.floor(x0 / 100) - 1; bx <= Math.ceil(x1 / 100); bx++) for (let by = Math.floor(y0 / 100) - 1; by <= Math.ceil(y1 / 100); by++) {
+      const p = poiAt(bx, by);
+      if (!p) continue;
+      g += `<rect x="${f(X(p.x) - 7)}" y="${f(Y(p.y) - 7)}" width="14" height="14" fill="#fff" stroke="${p.color}" stroke-width="1.5"/><text x="${f(X(p.x))}" y="${f(Y(p.y) + 4)}" font-size="10" font-weight="bold" fill="${p.color}" text-anchor="middle">${p.sym}</text>${st.z === 1 ? label(X(p.x), Y(p.y) + 18, p.name, 9, air ? "#fff" : "#333", air ? "#000" : "#fff") : ""}`;
+    }
+    if (st.route) g += `<polyline points="${st.route.map(([wx, wy]) => `${f(X(wx))},${f(Y(wy))}`).join(" ")}" fill="none" stroke="#e60012" stroke-width="6" stroke-linejoin="round" opacity=".75"/>`;
+    for (const [i, p] of (st.pins ?? []).entries()) {
+      const px = X(p.x), py = Y(p.y), c = p.color ?? "#e60012";
+      g += `<path d="M${f(px)} ${f(py)} l-8 -14 a10 10 0 1 1 16 0z" fill="${c}" stroke="#600" stroke-width="1.2"/><circle cx="${f(px)}" cy="${f(py - 20)}" r="4" fill="#fff"/><text x="${f(px)}" y="${f(py - 17)}" font-size="8" font-weight="bold" fill="${c}" text-anchor="middle">${p.mark ?? i + 1}</text>`;
+      const tw = p.label.length * 12 + 12;
+      g += `<rect x="${f(px + 10)}" y="${f(py - 40)}" width="${tw}" height="18" fill="#fff" stroke="${c}"/><text x="${f(px + 16)}" y="${f(py - 27)}" font-size="12" font-weight="bold" fill="#222">${esc(p.label)}</text>`;
+    }
+    const sb = [50, 100, 200, 500, 1000, 2000, 5000].find((m) => m / mpp >= 60) ?? 5000;
+    g += `<g transform="translate(10 ${MAP_H - 14})"><rect x="-4" y="-14" width="${f(sb / mpp + 50)}" height="20" fill="#fff" opacity=".8"/><path d="M0 0 h${f(sb / mpp)} M0 -5 v5 M${f(sb / mpp)} -5 v5" stroke="#000" stroke-width="2" fill="none"/><text x="${f(sb / mpp + 6)}" y="2" font-size="10">${sb >= 1000 ? `${sb / 1000}km` : `${sb}m`}</text></g>`;
+    g += `<text x="${MAP_W - 6}" y="${MAP_H - 6}" font-size="9" fill="${air ? "#fff" : "#555"}" text-anchor="end">© Glaze!地図 · 地図データ ©2007 グレーズ測量 · 縮尺 ${SCALE[st.z - 1]}</text>`;
+    return `<svg class="pp-mapsvg" viewBox="0 0 ${MAP_W} ${MAP_H}" font-family="'MS PGothic','Hiragino Kaku Gothic ProN',sans-serif">${g}</svg>`;
+  }
+  function routeFor(a, b, how) {
+    const mid = [b.x, a.y];
+    const dist = Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
+    const km = (dist / 1000).toFixed(1);
+    const speeds = { walk: [80, "徒歩"], train: [500, "電車"], car: [400, "車"] };
+    const [mpm, label] = speeds[how] ?? speeds.walk;
+    const min = Math.max(1, Math.round(dist / mpm)) + (how === "train" ? 6 : 0);
+    const r = rng(`route${a.name}${b.name}`);
+    const fare = how === "train" ? 140 + Math.round(dist / 1000) * 30 : how === "car" ? Math.round(dist / 1000) * 20 : 0;
+    const opts = [
+      [`${label}（おすすめ）`, min, fare, how === "train" ? `乗換${Math.floor(r() * 2)}回` : `${km}km`],
+      [`${label}（ドーナツ休憩あり）`, min + 15, fare + 180, "ドーナツ本舗に立ち寄ります"],
+      [`${label}（遠回り）`, Math.round(min * 1.6), Math.round(fare * 1.3), "景色がきれい"],
+    ];
+    return { path: [[a.x, a.y], [a.x, (a.y + mid[1]) / 2], mid, [b.x, b.y]], km, opts, label };
+  }
+  R.map = ([mode, a = "", b = "", how = "walk"]) => {
+    let center, pins = [], route = null, info = "";
+    const hist = store.get("ptMapHist", []);
+    if (mode === "route" && a && b) {
+      const pa = placeFor(a), pb = placeFor(b);
+      route = routeFor(pa, pb, how);
+      pins = [{ x: pa.x, y: pa.y, label: pa.name, mark: "出", color: "#1c5cc4" }, { x: pb.x, y: pb.y, label: pb.name, mark: "着" }];
+      const span = Math.max(Math.abs(pa.x - pb.x) / MAP_W, Math.abs(pa.y - pb.y) / MAP_H) * 1.4;
+      center = { x: (pa.x + pb.x) / 2, y: (pa.y + pb.y) / 2, z: Math.min(7, Math.max(1, MPP.findIndex((m) => m >= span) + 1 || 7)) };
+      info = box(`${ic("map-pin")}ルート検索結果：${esc(pa.name)} → ${esc(pb.name)}`, `<table class="pp-table"><tr><th>ルート</th><th>所要時間</th><th>料金</th><th>備考</th></tr>${route.opts.map(([l, m, fare, note], i) => `<tr class="${i ? "" : "pp-best"}"><td>${i ? "" : '<span class="pp-tag">早</span>'}${l}</td><td><b>${m}分</b></td><td>${fare ? `${num(fare)}円` : "0円"}</td><td>${note}</td></tr>`).join("")}</table><p class="pp-mapnote">距離 約${route.km}km · ${esc(addressAt(pa.x, pa.y))} → ${esc(addressAt(pb.x, pb.y))}</p>`);
+    } else {
+      const p = placeFor(mode === "q" && a ? a : "Glaze本社");
+      if (mode === "q" && a && !hist.includes(a)) store.set("ptMapHist", [a, ...hist].slice(0, 8));
+      center = { x: p.x, y: p.y, z: 2 };
+      pins = [{ x: p.x, y: p.y, label: p.name }];
+      info = box(`${ic("map-pin")}${esc(p.name)}`, `<p class="pp-mapaddr">${esc(addressAt(p.x, p.y))}</p><div class="pp-actions"><button type="button" class="pp-btn red" data-go="map/route/${encodeURIComponent(p.name)}/Glaze本社/walk">ここから Glaze本社 へのルート</button><button type="button" class="pp-btn" data-go="weather">周辺の天気</button></div>`);
+    }
+    const st = { ...center, mode: "map", pins, route: route?.path };
+    const spots = nearby(center.x, center.y);
+    return {
+      title: "地図", menu: "map", sub: "地図・ルート検索 · 住所や駅名で検索できます",
+      main: `<form class="pp-mapform" data-mapq><b>地図検索</b><input name="q" value="${esc(mode === "q" ? a : "")}" placeholder="住所・駅名・施設名（例：シナジー駅）"><button class="pp-btn red">検索</button></form>
+        <form class="pp-mapform" data-maproute><b>ルート検索</b><input name="a" value="${esc(mode === "route" ? a : "")}" placeholder="出発地" required><span>→</span><input name="b" value="${esc(mode === "route" ? b : "")}" placeholder="到着地" required>${[["walk", "徒歩"], ["train", "電車"], ["car", "車"]].map(([k, l]) => `<label><input type="radio" name="how" value="${k}" ${k === (mode === "route" ? how : "walk") ? "checked" : ""}>${l}</label>`).join("")}<button class="pp-btn">ルート検索</button></form>
+        <div class="pp-mapwrap">
+          <div class="pp-mapview" data-mapview>${mapSvg(st)}</div>
+          <div class="pp-mappad">${["↖", "↑", "↗", "←", "■", "→", "↙", "↓", "↘"].map((s, i) => `<button type="button" data-pan="${i}" title="${i === 4 ? "中心に戻る" : "移動"}">${s}</button>`).join("")}</div>
+          <div class="pp-mapzoom"><small>詳細</small><button type="button" data-zoom="-1">＋</button>${MPP.map((_, i) => `<button type="button" class="rung" data-z="${i + 1}"></button>`).join("")}<button type="button" data-zoom="1">－</button><small>広域</small></div>
+          <div class="pp-mapmode"><button type="button" data-mode="map" class="on">地図</button><button type="button" data-mode="air">航空写真</button></div>
+        </div>
+        <div class="pp-maplinks"><a href="#" data-mapprint>${ic("printer")}この地図を印刷</a> | <a href="#" data-mapmail>${ic("mail")}地図のURLをメールで送る</a> | <a href="#" data-mapblog>${ic("pen-line")}ブログに地図を貼る</a> | <span data-mapaddr>${esc(addressAt(center.x, center.y))}</span></div>
+        <div class="pp-mapblog" hidden><p>以下のタグをブログに貼り付けてください（HTML対応ブログのみ）</p><textarea readonly rows="3"></textarea></div>
+        ${info}
+        ${box(`${ic("store")}周辺のスポット`, `<ul class="pp-links">${spots.map((s) => `<li><a href="#" data-go="map/q/${encodeURIComponent(s.name)}"><span class="pp-mapsym" style="color:${s.color}">${s.sym}</span>${esc(s.name)}</a><small>${s.type} · 徒歩${Math.max(1, Math.round(s.d / 80))}分（${Math.round(s.d)}m）</small></li>`).join("") || "<li class='pp-empty'>周辺にスポットはありません。</li>"}</ul>`)}
+        ${box(`${ic("train-front")}グレーズ線の駅`, `<div class="pp-chips">${STATIONS.map((s) => `<a href="#" data-go="map/q/${encodeURIComponent(s.name)}">${s.name}</a>`).join("")}</div>`)}
+        ${hist.length ? box(`${ic("clock")}最近検索した場所`, `<div class="pp-chips">${hist.map((h) => `<a href="#" data-go="map/q/${encodeURIComponent(h)}">${esc(h)}</a>`).join("")}</div>`) : ""}`,
+      mount(root) {
+        const view = $("[data-mapview]", root);
+        const home = { x: st.x, y: st.y, z: st.z };
+        const draw = () => {
+          view.innerHTML = mapSvg(st);
+          for (const r of $$(".rung", root)) r.classList.toggle("on", Number(r.dataset.z) === st.z);
+          for (const m of $$("[data-mode]", root)) m.classList.toggle("on", m.dataset.mode === st.mode);
+          $("[data-mapaddr]", root).textContent = addressAt(st.x, st.y);
+        };
+        draw();
+        root.addEventListener("click", (e) => {
+          const t = e.target.closest("[data-pan], [data-zoom], [data-z], [data-mode], [data-mapprint], [data-mapmail], [data-mapblog]");
+          if (!t) return;
+          e.preventDefault();
+          const mpp = MPP[st.z - 1];
+          if (t.dataset.pan) { const i = Number(t.dataset.pan); if (i === 4) Object.assign(st, home); else { st.x += ((i % 3) - 1) * MAP_W * 0.4 * mpp; st.y += (Math.floor(i / 3) - 1) * MAP_H * 0.4 * mpp; } }
+          if (t.dataset.zoom) st.z = Math.min(7, Math.max(1, st.z + Number(t.dataset.zoom)));
+          if (t.dataset.z) st.z = Number(t.dataset.z);
+          if (t.dataset.mode) st.mode = t.dataset.mode;
+          if (t.hasAttribute("data-mapprint")) return window.print();
+          if (t.hasAttribute("data-mapmail")) { location.href = `mailto:?subject=${encodeURIComponent("Glaze!地図")}&body=${encodeURIComponent(location.href)}`; return; }
+          if (t.hasAttribute("data-mapblog")) { const b = $(".pp-mapblog", root); b.hidden = !b.hidden; $("textarea", b).value = `<iframe src="${location.origin}/#/p/map/q/${encodeURIComponent(addressAt(st.x, st.y))}" width="500" height="320" frameborder="0" scrolling="no"></iframe><br><small><a href="${location.href}">大きな地図で見る</a></small>`; return; }
+          draw();
+        });
+        let drag = null;
+        view.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, y: e.clientY, sx: st.x, sy: st.y }; view.setPointerCapture(e.pointerId); view.classList.add("dragging"); });
+        view.addEventListener("pointermove", (e) => { if (!drag) return; $("svg", view).style.transform = `translate(${e.clientX - drag.x}px, ${e.clientY - drag.y}px)`; });
+        const end = (e) => {
+          if (!drag) return;
+          const scale = MAP_W / view.getBoundingClientRect().width;
+          st.x = drag.sx - (e.clientX - drag.x) * scale * MPP[st.z - 1];
+          st.y = drag.sy - (e.clientY - drag.y) * scale * MPP[st.z - 1];
+          drag = null;
+          view.classList.remove("dragging");
+          draw();
+        };
+        view.addEventListener("pointerup", end);
+        view.addEventListener("pointercancel", end);
+        view.addEventListener("dblclick", (e) => {
+          const r = view.getBoundingClientRect(), scale = MAP_W / r.width;
+          st.x += ((e.clientX - r.left) * scale - MAP_W / 2) * MPP[st.z - 1];
+          st.y += ((e.clientY - r.top) * scale - MAP_H / 2) * MPP[st.z - 1];
+          st.z = Math.max(1, st.z - 1);
+          draw();
+        });
+        $("[data-mapq]", root).addEventListener("submit", (e) => { e.preventDefault(); const q = new FormData(e.target).get("q").trim(); if (q) go(`map/q/${encodeURIComponent(q)}`); });
+        $("[data-maproute]", root).addEventListener("submit", (e) => { e.preventDefault(); const d = new FormData(e.target); const from = d.get("a").trim(), to = d.get("b").trim(); if (from && to) go(`map/route/${encodeURIComponent(from)}/${encodeURIComponent(to)}/${d.get("how")}`); });
+      },
+    };
+  };
+
   const SEARCH_TABS = { 画像: "image", 動画: "video", 知恵袋: "qa", ショッピング: "shop", 地図: "map", 辞書: "dict" };
   const DICT = { ドーナツ: ["どーなつ", "名", "小麦粉に砂糖・卵などを加えてこね、輪形などにして油で揚げた菓子。穴の部分の扱いについては諸説ある。"], ポイント: ["ぽいんと", "名", "①要点。②買い物などで貯まる点数。多くの場合0pt。"], シナジー: ["しなじー", "名", "相乗効果。会議で3回言うと何かが起きた気がする。"], ノリ: ["のり", "名", "その場の雰囲気や勢い。Glazeの主成分。"], if: ["いふ", "名", "もし。プログラムにおける条件分岐。Glazeの正体。"] };
   R.search = ([tab, q = ""]) => {
@@ -1394,7 +1583,7 @@
     if (tab === "video") body = `<div class="pp-vgrid">${(VIDEOS.filter((v) => v.title.includes(q)).length ? VIDEOS.filter((v) => v.title.includes(q)) : VIDEOS.slice(0, 6)).map(vcard).join("")}</div>`;
     if (tab === "qa") body = ["とは？", "のおすすめを教えてください", "について詳しい人いますか？", "で失敗した経験ある人"].map((s, i) => `<div class="pp-qa"><b>Q. ${esc(q)}${s}</b><small>${i + 1}時間前 · 回答 ${i + 2}件</small><p><span class="pp-tag">ベストアンサー</span>${["人によると思います。", "ドーナツを食べながら考えるのがおすすめです。", "私も知りたいです。", "AIに聞いたら教えてくれましたよ。"][i]}</p></div>`).join("") + `<div class="pp-actions"><button type="button" class="pp-btn red" data-ask="${esc(q)}">${ic("sparkles")}AIに質問する</button></div>`;
     if (tab === "shop") return { ...R.shop(["q", q]), title: `「${q}」の検索結果（ショッピング）`, crumbs: [["検索", `search/image/${encodeURIComponent(q)}`]], main: head + R.shop(["q", q]).main };
-    if (tab === "map") body = `<div class="pp-map"><div class="pp-map-grid">${Array.from({ length: 48 }, (_, i) => `<i class="${[5, 13, 21, 29, 37, 45, 24, 25, 26, 27, 28, 30, 31].includes(i) ? "road" : rng(`m${q}${i}`)() > 0.8 ? "park" : ""}"></i>`).join("")}</div><div class="pp-pin">${ic("map-pin")}<b>${esc(q)}</b></div></div>${box("周辺のスポット", `<ul class="pp-links">${["シナジー駅", "ドーナツ本舗", "コンビニ", "Glaze公園", "ノリ坂交番"].map((s, i) => `<li>${ic(["train-front", "donut", "store", "trees", "shield"][i])}${s}<small>徒歩${i * 2 + 2}分</small></li>`).join("")}</ul>`)}`;
+    if (tab === "map") { const m = R.map(["q", q]); return { ...m, title: `「${q}」の検索結果（地図）`, main: head + m.main }; }
     if (tab === "dict") {
       const hit = DICT[q] ?? Object.entries(DICT).find(([k]) => q.includes(k))?.[1];
       body = hit ? `<div class="pp-dict"><h2>${esc(q)}【${hit[0]}】</h2><p><span class="pp-tag">${hit[1]}</span>${hit[2]}</p></div>` : `<p class="pp-empty">「${esc(q)}」に一致する見出し語は見つかりませんでした。</p><div class="pp-actions"><button type="button" class="pp-btn red" data-ask="「${esc(q)}」の意味は？">${ic("sparkles")}AIに意味を聞く</button></div>${box("収録語の例", `<div class="pp-chips">${Object.keys(DICT).map((k) => `<a href="#" data-go="search/dict/${encodeURIComponent(k)}">${k}</a>`).join("")}</div>`)}`;

@@ -23,7 +23,7 @@
   /* Header */
   const NAV = [
     ["newspaper", "ニュース", "news"], ["cloud-sun", "天気", "weather"], ["sparkles", "占い", "fortune", true], ["shopping-cart", "ショッピング", "shop"],
-    ["gavel", "オークション", "auction"], ["plane", "トラベル", "travel"], ["briefcase", "求人", "jobs"], ["house", "不動産", "estate"],
+    ["gavel", "オークション", "auction"], ["plane", "トラベル", "travel"], ["map", "地図", "map", true], ["briefcase", "求人", "jobs"], ["house", "不動産", "estate"],
     ["gamepad-2", "ゲーム", "games", true], ["tv", "動画", "video"], ["ticket", "宝くじ", "lottery"], ["chart-candlestick", "ファイナンス", "finance"],
     ["utensils", "グルメ", "food"], ["heart", "婚活", "love", true],
   ];
@@ -258,7 +258,7 @@
   /* Footer */
   const COLS = [
     ["サービス一覧", ["ニュース", "天気・災害", "占い", "ショッピング", "オークション", "トラベル", "求人", "不動産"]],
-    ["Glaze! で楽しむ", ["ゲーム", "動画", "マンガ", "宝くじ", "ポイント", "くじ引き", "コミュニティ", "ブログ"]],
+    ["Glaze! で楽しむ", ["ゲーム", "動画", "マンガ", "地図", "宝くじ", "ポイント", "くじ引き", "コミュニティ", "ブログ"]],
     ["ビジネスの方", ["広告掲載について", "出店のご案内", "法人向けサービス", "アフィリエイト", "IR情報", "パートナー募集"]],
     ["会社情報", ["会社概要", "お問い合わせ", "採用情報", "パートナー", "サイトマップ", "ご意見・ご要望"]],
   ];

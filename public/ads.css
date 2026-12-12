@@ -89,7 +89,7 @@ body.pt-portal .app {
 .pt-hot { color: #e60012; font-style: normal; font-weight: bold; }
 .pt-cold { color: #0066cc; font-style: normal; font-weight: bold; }
 .pt-nav { display: flex; flex-wrap: wrap; background: linear-gradient(#fdfdfd, #e9e9e9); border-top: 1px solid #ddd; border-bottom: 1px solid #ccc; padding: 0 8px; }
-.pt-nav a { position: relative; padding: 6px 10px; color: #222; text-decoration: none; font-weight: bold; font-size: 12px; border-right: 1px solid #ddd; }
+.pt-nav a { position: relative; padding: 6px 7px; color: #222; text-decoration: none; font-weight: bold; font-size: 12px; border-right: 1px solid #ddd; }
 .pt-nav a:hover { background: #e60012; color: #fff; }
 .pt-nav a:hover .slop-ic { background: #fff; }
 .pt-nav .slop-ic { background: #e60012; }
