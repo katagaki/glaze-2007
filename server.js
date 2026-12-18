@@ -2,10 +2,19 @@ import http from "node:http";
 import fs from "node:fs/promises";
 import path from "node:path";
 import crypto from "node:crypto";
+import semver from "semver";
 import { fileURLToPath } from "node:url";
 import { respond, makeTitle, chunkReply, reason, memoryIntent, RULE_COUNT } from "./public/bot.js";
 import { oldIcon } from "./oldicons.js";
 import { VENDOR_FILES } from "./vendor-files.js";
+
+// CVE-2026-143945 can corrupt memory even when JSON.parse throws and is caught.
+// Check before parsing persisted data or accepting requests.
+const runtime = process.versions.node;
+const minimum = { 26: "26.15.1", 27: "27.0.0-alpha.0.4.0" }[semver.major(runtime)];
+if (minimum && semver.lt(runtime, minimum)) {
+  throw new Error(`Node.js ${runtime} is affected by CVE-2026-143945. Upgrade to ${minimum} or later on this release line.`);
+}
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 3000;

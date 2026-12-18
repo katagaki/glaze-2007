@@ -4,7 +4,8 @@
   "description": "A ChatGPT-style chat app with an offline rule-based bot",
   "scripts": {
     "start": "node server.js",
-    "build": "node build-static.js"
+    "build": "node build-static.js",
+    "test": "node --test"
   },
   "type": "module",
   "dependencies": {
@@ -16,7 +17,8 @@
     "@highlightjs/cdn-assets": "^11.12.0",
     "dompurify": "^3.5.1",
     "lucide-static": "^1.91.0",
-    "marked": "^18.4.1"
+    "marked": "^18.4.1",
+    "semver": "^7.8.6"
   },
   "private": true
 }
